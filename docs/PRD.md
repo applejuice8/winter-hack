@@ -57,7 +57,7 @@ PermissionLens is a Chrome extension that gives a plain-language privacy report 
 | ID | Feature | Acceptance criteria |
 |---|---|---|
 | F11 | Site count | Counts visited sites that contacted tracking companies, from install onwards. |
-| F12 | Existing trackers | Lists tracking companies that already have cookies in this browser. |
+| F12 | Existing trackers | Lists tracking companies that already have cookies in this browser, and the websites those cookies can be tied to. |
 | F13 | Opt-out steps | Shows how to opt out according to the policy, with a verified quote. |
 
 ### Stretch (only if time remains)

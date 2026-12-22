@@ -57,7 +57,7 @@ Consumer privacy literacy, journalism and research on tracking practices, and a 
 
 ## 10. Current status and future improvements
 
-**Status:** a working Chrome extension with features F1 to F13. 36 unit tests and 8 end-to-end checks in real Chrome pass. Live AI calls have been tested with simulated replies only. **[update after testing with a real key]**
+**Status:** a working Chrome extension with features F1 to F13. 40 unit tests and 10 end-to-end checks in real Chrome pass. Live AI calls have been tested with simulated replies only. **[update after testing with a real key]**
 
 **Future:** fingerprinting and security-header checks, Firefox support, a shareable report format, multi-language policies, a larger audited tracker dataset, an on-device model option so no text leaves the machine.
 
@@ -79,11 +79,11 @@ Consumer privacy literacy, journalism and research on tracking practices, and a 
 - [ ] Title and description complete
 - [ ] Category selected (Cybersecurity & Digital Privacy)
 - [ ] Problem and solution explained
-- [ ] Repository public and accessible without login
+- [x] Repository public and accessible without login
 - [ ] Demo video uploaded, link works, no API keys visible
 - [x] Screenshots of grade, mismatch flag and permission flag added
 - [ ] `AI_DISCLOSURE.md` reviewed and **[confirm]** markers resolved
 - [x] README status table matches what works
 - [x] Tracker Radar attribution and license check done
-- [ ] No secrets in the repository or git history (`git log -p | grep -i "sk-"`)
-- [ ] Extension loads from a fresh clone following the README steps
+- [x] No secrets in the repository or git history (`git log -p | grep -i "sk-"`)
+- [x] Extension loads from a fresh clone following the README steps

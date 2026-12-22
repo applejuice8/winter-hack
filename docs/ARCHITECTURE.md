@@ -46,7 +46,7 @@ flowchart LR
 
 ## Data flow
 
-1. **Observe.** `chrome.webRequest.onBeforeRequest` (non-blocking) logs every request per tab. The worker compares each request's eTLD+1 with the tab's top-level eTLD+1 and, for third-party requests, looks the domain up in `trackers.json`. Chrome does not report files it already holds in memory, so `isolated.ts` also sends the host names from the page's resource list.
+1. **Observe.** `chrome.webRequest.onBeforeRequest` (non-blocking) logs every request per tab. The worker compares each request's eTLD+1 with the tab's top-level eTLD+1 and, for third-party requests, looks the domain up in `trackers.json`. Chrome does not report files it already holds in memory, so `isolated.ts` also sends the host names from the page's resource list. A tab's log starts over when a new page responds, not when it is requested, so a download or a cancelled click keeps the current report. If Chrome shows its HTTP warning or an error page instead of the site, the popup says so and gives no grade.
 2. **Detect permission use.** `main-world.ts` runs in the page's JS world (`world: "MAIN"`, `document_start`). It wraps `navigator.geolocation.getCurrentPosition/watchPosition`, `navigator.mediaDevices.getUserMedia`, and `Notification.requestPermission`. On each call it records the API name and `navigator.userActivation.hasBeenActive`, then posts a message to `isolated.ts`, which forwards it to the worker. The original function is always called, so the page behaves normally.
 3. **Find the policy.** `isolated.ts` scans anchors for "privacy" in the text or href and reports the best candidate to the worker.
 4. **Read the policy.** The popup (which has `DOMParser` and host permissions) fetches the policy URL, strips scripts, styles, nav and footer, and extracts text. The text is truncated to about 60,000 characters. A service worker has no `DOMParser`, which is why this step runs in the popup.
@@ -120,7 +120,7 @@ src/
   popup/        App.tsx  useReport.ts  components/  policy/readPolicy.ts
   options/      App.tsx
   shared/       types.ts  schema.ts  messages.ts  domain.ts  settings.ts  ui.css
-  data/         trackers.json  demo-cache.json
+  data/         trackers.json  cookieNames.ts  demo-cache.json
 scripts/        build.mjs  build-tracker-db.mjs  sample-site.mjs  e2e.mjs  icons.mjs
 tests/          unit tests, and site/ (the invented sample site)
 ```

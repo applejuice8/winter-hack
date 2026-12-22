@@ -29,6 +29,14 @@ export function lookupTracker(host: string): TrackerMatch | null {
   return hit && { company: lookupOwner(host) ?? hit.domain, category: hit.value };
 }
 
+const trackingCompanies = new Set([...categories.keys()].map(lookupOwner));
+
+/** The tracking company that runs this site, if any. Decision D3 leaves it out of the grade. */
+export function trackingOwner(site: string): string | null {
+  const owner = lookupOwner(site);
+  return trackingCompanies.has(owner) ? owner : null;
+}
+
 /** Decision D3: a company is not an outside company on a site it owns. */
 export function lookupOutsideTracker(host: string, site: string): TrackerMatch | null {
   const match = lookupTracker(host);
