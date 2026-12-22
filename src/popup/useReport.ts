@@ -26,6 +26,7 @@ async function readPolicyFor(tabId: number, { observed, policyUrl }: Report): Pr
 export function useReport() {
   const [tabId, setTabId] = useState<number | null>(null);
   const [report, setReport] = useState<Report | null | undefined>(undefined);
+  const [retrying, setRetrying] = useState(false);
   const started = useRef<string | null>(null);
 
   const refresh = useCallback(async (id: number) => {
@@ -55,8 +56,10 @@ export function useReport() {
 
   const retry = useCallback(async () => {
     if (tabId === null || !report) return;
+    setRetrying(true);
     const analyzed = await readPolicyFor(tabId, report).catch(() => null);
     if (analyzed) setReport(analyzed);
+    setRetrying(false);
   }, [tabId, report]);
 
   const reload = useCallback(() => {
@@ -66,5 +69,7 @@ export function useReport() {
     void chrome.tabs.reload(tabId);
   }, [tabId]);
 
-  return { report, retry, reload };
+  // The worker still holds the old result while a retry runs.
+  const shown: typeof report = retrying && report ? { ...report, policy: { status: "pending" } } : report;
+  return { report: shown, retry, reload };
 }

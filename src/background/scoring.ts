@@ -1,5 +1,5 @@
 import type { Deduction, Grade, Observed, PolicyState, Score } from "../shared/types";
-import { findMismatches, seconds } from "./mismatch";
+import { findMismatches, when } from "./mismatch";
 
 const GRADES: [Grade, number][] = [["A", 90], ["B", 80], ["C", 70], ["D", 55], ["F", 0]];
 
@@ -22,17 +22,17 @@ export function scorePage(observed: Observed, policy: PolicyState): Score {
   const others = names(false);
   deduct("B1", `Advertising companies (${ads.length})`, Math.max(-30, ads.length * -4), `${ads.join(", ")}.`,
     "Rule B1: −4 per advertising company, up to −30.");
-  deduct("B2", `Analytics and other tracking companies (${others.length})`, Math.max(-15, others.length * -2), `${others.join(", ")}.`,
+  deduct("B2", `Analytics and other trackers (${others.length})`, Math.max(-15, others.length * -2), `${others.join(", ")}.`,
     "Rule B2: −2 per company, up to −15.");
 
   const early = observed.permissions.filter((p) => p.beforeInteraction);
   deduct("B3", "Permission asked before you did anything", Math.max(-20, early.length * -10),
-    early.map((p) => `Asked for ${p.kind} ${seconds(p.atMs)} after the page started loading.`).join(" "),
+    early.map((p) => `Asked for ${p.kind} ${when(p.atMs)}.`).join(" "),
     "Rule B3: −10 per permission requested before any click or key press, up to −20.");
 
   const long = observed.cookies?.overOneYear ?? [];
   deduct("B5", `Outside cookies lasting over a year (${long.length})`, Math.max(-10, long.length * -3),
-    long.slice(0, 5).map((c) => `${c.name} from ${c.domain}, ${c.days} days`).join("; ") + ".",
+    long.slice(0, 5).map((c) => `${c.domain}, ${c.days} days (${c.name})`).join("; ") + ".",
     "Rule B5: −3 per outside cookie that lasts more than a year, up to −10.");
 
   if (!observed.https && !observed.local) {
