@@ -200,3 +200,123 @@ Submission Objective
 The goal is not simply to submit an idea, but to communicate the thought process, creativity, effort, and potential behind it. Participants are encouraged to focus on quality, clarity, originality, and meaningful implementation rather than unnecessary complexity.
 
 Every innovative solution begins with an idea. Your submission is an opportunity to demonstrate how that idea can make a difference.
+
+RULES
+Official Hackathon Rules & Participation Guidelines
+By participating in Dev Winter of Creativity, all participants agree to follow the official rules and guidelines outlined below. These rules are intended to maintain a fair, respectful, transparent, and inclusive environment for everyone involved.
+
+All participants are expected to demonstrate professionalism, originality, responsible conduct, and respect for fellow innovators throughout the hackathon.
+
+1. Eligibility and Participation
+Dev Winter of Creativity welcomes individuals from diverse educational, professional, and creative backgrounds. Students, developers, designers, researchers, entrepreneurs, working professionals, and independent innovators are encouraged to participate.
+
+Participants are not required to belong to a specific university, institution, organization, or academic discipline. Individuals with different levels of technical expertise are welcome.
+
+Participants should ensure that all information provided during registration and submission is accurate and complete.
+
+2. Project Originality
+All submitted projects must represent genuine creative or technical work by the participating individual or team.
+
+Participants may submit:
+
+Newly developed applications and software.
+
+Original research and analytical projects.
+
+Innovative prototypes and product concepts.
+
+Creative designs and digital experiences.
+
+Hardware and engineering demonstrations.
+
+Business models and multidisciplinary solutions.
+
+Previously existing projects may be used as a foundation only when their prior development is clearly disclosed and the submitted work demonstrates meaningful original contributions. Copying another participant's project, submitting someone else's work, or misrepresenting existing work as entirely original is prohibited.
+
+3. Use of External Tools and AI
+Participants may use publicly available tools, development frameworks, libraries, datasets, APIs, and artificial intelligence platforms to develop their projects.
+
+The use of AI-assisted coding, generative AI, design tools, research assistants, and other productivity technologies is permitted.
+
+However, participants must:
+
+Disclose significant third-party contributions where relevant.
+
+Respect applicable software licenses and usage terms.
+
+Avoid unauthorized use of copyrighted material.
+
+Ensure that submitted work accurately reflects their contribution.
+
+Take responsibility for the accuracy and functionality of their projects.
+
+AI-generated material should not be misrepresented as independently created work where disclosure is relevant.
+
+4. Intellectual Property Rights
+Participants retain ownership of their original intellectual property, subject to any applicable third-party licenses, institutional requirements, and existing legal obligations.
+
+By submitting a project, participants grant the hackathon organizers permission to display its submitted title, description, screenshots, and publicly provided demonstration materials for event-related communication, showcase, and promotional purposes.
+
+This permission does not transfer ownership of the underlying project or intellectual property to the organizers.
+
+Participants are responsible for obtaining the necessary permissions for all third-party content included in their submissions.
+
+5. Project Submission
+All participants should submit their projects through the official Devpost hackathon submission page.
+
+Submissions should contain sufficient information to explain the project's objectives, implementation, features, and intended impact.
+
+Participants are responsible for ensuring that their submission links work correctly and that supporting documents, videos, repositories, and demonstrations are accessible to reviewers.
+
+Incomplete, misleading, inaccessible, or substantially irrelevant submissions may receive reduced consideration or be excluded from evaluation.
+
+6. Evaluation and Judging
+Projects may be evaluated using the following general criteria:
+
+Innovation and Originality: Uniqueness of the idea, creativity, and differentiation from existing approaches.
+
+Technical Implementation: Quality of development, execution, functionality, and appropriate use of technologies.
+
+Creativity and Design: Original thinking, user experience, presentation, and quality of the proposed solution.
+
+Practical Relevance: Importance of the problem addressed and applicability in real-world situations.
+
+Impact and Potential: Potential value, scalability, usefulness, and opportunities for future development.
+
+Overall Presentation: Clarity of documentation, project explanation, demonstration, and completeness of the submission.
+
+Judging decisions will be based on the submitted project and its demonstrated merits. The organizers reserve the right to determine the final evaluation process and resolve questions concerning eligibility or evaluation.
+
+7. Professional Conduct
+Participants must maintain respectful and professional communication with other participants, organizers, reviewers, and anyone associated with the event.
+
+The following activities are prohibited:
+
+Harassment, discrimination, intimidation, or abusive behavior.
+
+Deliberate attempts to disrupt the hackathon.
+
+Misrepresentation of identity, credentials, or project contributions.
+
+Unauthorized access to systems or other participants' information.
+
+Manipulation of judging or submission processes.
+
+Plagiarism, fraudulent claims, or falsification of project evidence.
+
+8. Privacy and Responsible Participation
+Participants should avoid including sensitive personal information, confidential data, private credentials, or unauthorized personal records in their projects and submissions.
+
+Any collected data must be handled responsibly and in accordance with applicable privacy and data protection requirements.
+
+9. Disqualification and Organizer Authority
+The organizers reserve the right to investigate suspected violations, request clarification or supporting evidence, reject non-compliant submissions, and disqualify participants where serious rule violations are established.
+
+Any significant changes to event requirements or procedures will be communicated through the official hackathon channels where applicable.
+
+10. Acceptance of Rules
+Submitting a project to Dev Winter of Creativity indicates acceptance of these rules and a commitment to fair participation, responsible innovation, and professional conduct.
+
+Our Commitment: Dev Winter of Creativity encourages innovation, welcomes diverse perspectives, and values the effort behind every genuine contribution. Participants are expected to uphold these principles throughout their participation.
+
+The organizers reserve the right to clarify or update these guidelines when necessary, subject to applicable law.
