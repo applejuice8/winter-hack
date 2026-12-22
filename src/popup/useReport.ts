@@ -33,9 +33,10 @@ export function useReport() {
     setReport(next);
     // On a partly seen page the policy link was never looked for, so "no policy" would be a guess.
     if (!next || next.partial || next.policy.status !== "pending") return;
-    // Wait for the page to finish loading, or its policy link may not be there yet.
-    const tab = await chrome.tabs.get(id).catch(() => null);
-    if (tab?.status !== "complete" || started.current === next.observed.site) return;
+    if (started.current === next.observed.site) return;
+    // Without a link, wait for the page to finish loading, because the link may still appear.
+    // Ad-heavy pages can take a minute to finish, so do not wait once there is one.
+    if (!next.policyUrl && (await chrome.tabs.get(id).catch(() => null))?.status !== "complete") return;
     started.current = next.observed.site;
     const analyzed = await readPolicyFor(id, next).catch(() => null);
     if (analyzed) setReport(analyzed);
