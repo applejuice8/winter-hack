@@ -2,11 +2,12 @@ import type { Report } from "../../shared/types";
 import { openOptions, openTab, shortUrl } from "../text";
 
 /** What to show while there is no policy analysis. */
-export function PolicyStatus({ report: { policy }, retry }: { report: Report; retry: () => void }) {
+export function PolicyStatus({ report: { policy, partial }, retry }: { report: Report; retry: () => void }) {
   switch (policy.status) {
     case "ready":
       return null;
     case "pending":
+      if (partial) return <div className="nokey"><span>This page opened before PermissionLens was watching. Reload it to check its policy and see every request.</span></div>;
       return (
         <div className="pending" role="status">
           <span>Reading the privacy policy to compare it with what this page does.</span>

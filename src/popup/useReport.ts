@@ -31,7 +31,8 @@ export function useReport() {
   const refresh = useCallback(async (id: number) => {
     const next = await send({ type: "report/get", tabId: id });
     setReport(next);
-    if (!next || next.policy.status !== "pending") return;
+    // On a partly seen page the policy link was never looked for, so "no policy" would be a guess.
+    if (!next || next.partial || next.policy.status !== "pending") return;
     // Wait for the page to finish loading, or its policy link may not be there yet.
     const tab = await chrome.tabs.get(id).catch(() => null);
     if (tab?.status !== "complete" || started.current === next.observed.site) return;

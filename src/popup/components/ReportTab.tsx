@@ -44,7 +44,7 @@ function Mismatches({ report, showBehavior, retry }: Props) {
   );
 }
 
-function Ledger({ report: { score, policy } }: { report: Report }) {
+function Ledger({ report: { score, policy, partial } }: { report: Report }) {
   return (
     <div>
       <h2>How the grade adds up</h2>
@@ -60,7 +60,7 @@ function Ledger({ report: { score, policy } }: { report: Report }) {
           </details>
         ))}
         {score.behaviorOnly && (
-          <div className="pendrow"><span>Policy checks</span><i className="dots" /><span>{policy.status === "pending" ? "pending" : "not run"}</span></div>
+          <div className="pendrow"><span>Policy checks</span><i className="dots" /><span>{policy.status === "pending" && !partial ? "pending" : "not run"}</span></div>
         )}
         <div className="total">
           <span className="lbl">Total</span><i className="dots" /><span className="tv">{score.score}</span>
