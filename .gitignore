@@ -5,10 +5,11 @@ dist/
 *.log
 .DS_Store
 
-# design tool scratch output
-.impeccable/review/
-.impeccable/questions/
-.impeccable/mocks/
+# local agent and design-tool files
+AGENTS.md
+PRODUCT.md
+.impeccable/
+.playwright-mcp/
 
 # Vercel project link and server build
 .vercel/

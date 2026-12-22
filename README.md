@@ -6,8 +6,9 @@ Built for the **Dev Winter of Creativity** hackathon.
 
 ## Themes
 
-- **Primary:** Cybersecurity & Digital Privacy
-- **Also:** Artificial Intelligence & Machine Learning, Social Impact & Public Innovation
+- Cybersecurity & Digital Privacy
+- Artificial Intelligence & Machine Learning
+- Social Impact & Public Innovation
 
 ## The problem
 
@@ -76,22 +77,14 @@ Then open `chrome://extensions`, turn on **Developer mode**, click **Load unpack
 
 AI summaries can be wrong, so the quotes are shown for checking. Policies that load only through JavaScript or sit behind a login may not be readable. Server-side tracking can't be seen from a browser. The grade is a heuristic, not legal advice.
 
-## Status
-
-A working one-day hackathon build, tested in Chrome 159.
-
-| Feature | Status |
-|---|---|
-| Tracking companies, cookies and permission requests on each page | Works |
-| A to F grade with every deduction explained, and a toolbar badge | Works |
-| Finding and reading the privacy policy | Works, except on policies that need JavaScript to load |
-| Policy summary, verified quotes and opt-out steps | Works for the bundled sites without a key. Live AI calls are tested with simulated replies only |
-| Policy versus behavior mismatches | Works |
-| OpenAI to OpenRouter fallback | Works in tests with simulated replies |
-| Ask tab: questions about the report, answered from the report and the policy text with the passages shown. Choose OpenAI or OpenRouter and a model, with prices, checked against the provider's model list | Works in tests with simulated replies. Needs your own key |
-| Overview of tracking across the sites you visit, and which sites already have tracking cookies on you | Works |
-
 Planning documents are in [`docs/`](docs/): product requirements, architecture, scoring rules, build plan, AI disclosure, demo script and submission notes.
+
+## Team
+
+- Colin Leong Hong Seng
+- Mustafe Ahmed
+- Chan Xiang Wei
+- Aloysius Lim Ming Zhou
 
 ## Credits
 
