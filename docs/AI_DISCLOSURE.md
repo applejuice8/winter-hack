@@ -29,6 +29,7 @@ Policy readings for Wikipedia, DuckDuckGo, The Star (Malaysia) and the sample si
 | Resource | Use | License |
 |---|---|---|
 | DuckDuckGo Tracker Radar and extension blocklist | Maps tracker domains to companies and categories | CC BY-NC-SA 4.0, checked in the repository's `LICENSE` on 22 December 2026. Used for a non-commercial hackathon with attribution. The derived `trackers.json` keeps this license. |
+| Open Cookie Database | Used to check the tracker cookie names in `src/data/cookieNames.ts`. No data copied. | Apache 2.0 |
 | React | Popup and options UI | MIT |
 | Vite, `@vitejs/plugin-react` | Build tooling | MIT |
 | `zod` | Schema validation | MIT |

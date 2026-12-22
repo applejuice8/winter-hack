@@ -88,7 +88,7 @@ A working one-day hackathon build, tested in Chrome 159.
 | Policy summary, verified quotes and opt-out steps | Works for the bundled sites without a key. Live AI calls are tested with simulated replies only |
 | Policy versus behavior mismatches | Works |
 | OpenAI to OpenRouter fallback | Works in tests with simulated replies |
-| Overview of tracking across the sites you visit | Works |
+| Overview of tracking across the sites you visit, and which sites already have tracking cookies on you | Works |
 
 Planning documents are in [`docs/`](docs/): product requirements, architecture, scoring rules, build plan, AI disclosure, demo script and submission notes.
 
