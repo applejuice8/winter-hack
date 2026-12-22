@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "PermissionLens",
+  "version": "0.1.0",
+  "description": "Checks whether a website's behavior matches its privacy policy.",
+  "minimum_chrome_version": "120",
+  "incognito": "not_allowed",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": {
+    "default_title": "PermissionLens",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png" }
+  },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["webRequest", "storage", "cookies", "activeTab", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    { "matches": ["http://*/*", "https://*/*"], "js": ["main-world.js"], "run_at": "document_start", "all_frames": true, "world": "MAIN" },
+    { "matches": ["http://*/*", "https://*/*"], "js": ["isolated.js"], "run_at": "document_start", "all_frames": true }
+  ]
+}
