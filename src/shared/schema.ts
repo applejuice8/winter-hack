@@ -1,0 +1,53 @@
+import { z } from "zod";
+import type { PolicyAnalysis, Settings } from "./types";
+
+const claim = z.object({ value: z.enum(["yes", "no", "unclear"]), quote: z.string().nullable() });
+
+export const policyAnalysisSchema: z.ZodType<PolicyAnalysis> = z.object({
+  summary: z.array(z.string()).transform((s) => s.slice(0, 5)),
+  sharesWithThirdParties: claim,
+  sellsData: claim,
+  usesAdvertisingTracking: claim,
+  collectsLocation: claim,
+  dataCollected: z.array(z.object({ type: z.string(), quote: z.string() })),
+  retention: z.object({ summary: z.string(), quote: z.string().nullable() }),
+  userRights: z.array(z.object({ right: z.string(), quote: z.string() })),
+  optOut: z.array(z.object({ step: z.string(), quote: z.string(), url: z.string().nullable() })),
+});
+
+export const policyResultSchema = z.object({
+  url: z.string(),
+  via: z.string(),
+  analyzedAt: z.string(),
+  dropped: z.number(),
+  analysis: policyAnalysisSchema,
+});
+
+// gpt-4o-mini, the original default, is shut down by OpenAI on 14 January 2027.
+export const DEFAULT_SETTINGS: Settings = {
+  openai: { apiKey: "", model: "gpt-6-luna" },
+  openrouter: { apiKey: "", model: "openai/gpt-6-luna" },
+};
+
+const provider = z.object({ apiKey: z.string(), model: z.string().min(1) });
+export const settingsSchema: z.ZodType<Settings> = z.object({ openai: provider, openrouter: provider });
+
+const permissionKind = z.enum(["location", "camera", "microphone", "camera and microphone", "notifications"]);
+
+export const messageSchema = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("page/permission"), kind: permissionKind, frameWasActive: z.boolean(), atMs: z.number().nonnegative() }),
+  z.object({ type: z.literal("page/interacted") }),
+  z.object({ type: z.literal("page/policy-link"), url: z.string().nullable() }),
+  z.object({ type: z.literal("report/get"), tabId: z.number() }),
+  z.object({
+    type: z.literal("policy/analyze"), tabId: z.number(), site: z.string(),
+    url: z.string(), text: z.string(), links: z.array(z.string()),
+  }),
+  z.object({ type: z.literal("policy/missing"), tabId: z.number(), site: z.string() }),
+  z.object({ type: z.literal("policy/unreadable"), tabId: z.number(), site: z.string(), url: z.string() }),
+  z.object({ type: z.literal("overview/get") }),
+  z.object({ type: z.literal("overview/clear") }),
+  z.object({ type: z.literal("llm/test"), provider: z.enum(["openai", "openrouter"]) }),
+  z.object({ type: z.literal("cache/count") }),
+  z.object({ type: z.literal("cache/clear") }),
+]);
