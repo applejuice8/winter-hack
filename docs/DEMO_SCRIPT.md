@@ -16,7 +16,7 @@ These work without an API key.
 
 | Role | Site | What it shows |
 |---|---|---|
-| Mismatch | `npm run sample`, then <http://localhost:4173> | Grade F. Both mismatch flags, and location requested on load. **Say on camera that this site is invented.** |
+| Mismatch | `pnpm sample`, then <http://localhost:4173> | Grade F. Both mismatch flags, and location requested on load. **Say on camera that this site is invented.** |
 | Tracker-heavy | thestar.com.my | Grade D or F, more than ten tracking companies. Its policy discloses sharing, so there is no mismatch |
 | Privacy-friendly | en.wikipedia.org or duckduckgo.com | Grade A |
 

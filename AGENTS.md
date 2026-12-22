@@ -51,13 +51,13 @@ These came out of planning. Change them if you find a better approach, and note 
 ## Commands
 
 ```bash
-npm install
-npm run build:trackers   # download and trim DuckDuckGo Tracker Radar
-npm run dev              # rebuild on change (reload the extension yourself)
-npm run build            # production build into dist/
-npm test                 # Vitest
-npm run test:e2e         # checks dist/ in the installed Chrome
-npm run sample           # invented test site on localhost:4173
+pnpm install
+pnpm build:trackers   # download and trim DuckDuckGo Tracker Radar
+pnpm dev              # rebuild on change (reload the extension yourself)
+pnpm build            # production build into dist/
+pnpm test             # Vitest
+pnpm test:e2e         # checks dist/ in the installed Chrome
+pnpm sample           # invented test site on localhost:4173
 ```
 
 Load `dist/` through `chrome://extensions` with Developer mode on. Test the production build before recording the demo.
