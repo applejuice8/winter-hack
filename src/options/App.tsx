@@ -70,7 +70,7 @@ export function App() {
       <h1>PermissionLens settings</h1>
       <p className="lead">PermissionLens uses an AI model only to read a site’s privacy policy. It uses your own key, and your browsing history is never sent. Tracker, cookie and permission checks work without a key.</p>
       <Provider name="openai" title="OpenAI" placeholder="sk-…" settings={settings} save={save}
-        hint="Used first. The text of one privacy policy is sent when you open the popup on a site." />
+        hint="Used first. The text of one privacy policy, and the links on that page, are sent when you open the popup on a site." />
       <Provider name="openrouter" title="OpenRouter (backup)" placeholder="sk-or-…" settings={settings} save={save}
         hint="Used if OpenAI is rate limited, unavailable, or has no key." />
       <section>
