@@ -1,6 +1,6 @@
 # Design and Task Split: Final Feature Set
 
-**Status:** proposal for team review. No extension code exists yet.
+**Status:** built, using the recommendations for D1 to D3 in section 1. The other documents now describe the result.
 **Adds to:** `PRD.md`, `ARCHITECTURE.md`, `SCORING.md` and `PLAN.md`. This document does not edit them. Where it proposes something different, it says so.
 
 ## 1. Decisions needed before we build

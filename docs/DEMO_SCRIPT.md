@@ -10,15 +10,17 @@ Target length: 2 minutes 30 seconds. Screen recording with voiceover. Record the
 - [ ] Browser window at 1080p, bookmarks bar hidden, other extensions disabled or hidden.
 - [ ] Clean profile with no personal tabs.
 
-## Demo sites (provisional)
+## Demo sites
 
-Pick after the extension works and you have seen real output.
+These work without an API key.
 
-| Role | What to look for | Candidate |
+| Role | Site | What it shows |
 |---|---|---|
-| Tracker-heavy | Many ad companies, a policy that sounds reassuring | A large news site |
-| Privacy-friendly | Few or no third parties, clear policy | DuckDuckGo, Wikipedia or similar |
-| Mismatch | A policy sentence that conflicts with observed behavior (M1 or M2) | Whichever site actually triggers it |
+| Mismatch | `npm run sample`, then <http://localhost:4173> | Grade F. Both mismatch flags, and location requested on load. **Say on camera that this site is invented.** |
+| Tracker-heavy | thestar.com.my | Grade D or F, more than ten tracking companies. Its policy discloses sharing, so there is no mismatch |
+| Privacy-friendly | en.wikipedia.org or duckduckgo.com | Grade A |
+
+We did not find a well-known site with a clear mismatch in a short survey, so do not claim one.
 
 ## Script
 
@@ -27,10 +29,10 @@ Pick after the extension works and you have seen real output.
 | 0:00 to 0:15 | A long privacy policy scrolling | "Nobody reads privacy policies. And even if you do, you can't see what the site is actually doing in your browser." |
 | 0:15 to 0:30 | Extension icon, then the name PermissionLens | "PermissionLens is a Chrome extension that reads the policy, watches the site's behavior, and tells you when they don't match." |
 | 0:30 to 1:00 | Open the tracker-heavy site. Badge shows a grade. Open the popup and show the deductions and the trackers grouped by company | "Here's a news site. The badge turns red straight away. Before any AI is involved, the extension has counted the third-party companies loading here and shows exactly why the grade dropped." |
-| 1:00 to 1:40 | Policy summary appears. Expand a claim to show the quote. Show the mismatch flag with the policy sentence beside the tracker list | "It then reads the privacy policy and summarizes it in plain language. Every claim carries a quote from the policy. And here: the policy says it doesn't share data with third parties, while these six advertising companies loaded on the page." |
-| 1:40 to 2:00 | Open a site that asks for location on load; show the "before any interaction" flag | "It also catches permission requests. This site asked for your location before you clicked anything." |
-| 2:00 to 2:15 | Privacy-friendly site, green grade | "A site that keeps its promises gets a good grade, so the tool isn't just alarmist." |
-| 2:15 to 2:30 | Options page, then the README architecture diagram | "Analysis runs on your device. Only the policy text goes to the AI provider, using your own key, with OpenRouter as a fallback. The grade itself comes from transparent rules, not from the AI." |
+| 1:00 to 1:40 | Policy summary appears. Expand a claim to show the quote. Show the mismatch flag with the policy sentence beside the tracker list | "It then reads the privacy policy and summarizes it in plain language. Every claim carries a quote from the policy. And on our sample site, the policy says it doesn't share data with third parties, while three tracking companies loaded on the page." |
+| 1:40 to 2:00 | Open a site that asks for location on load; show the "before any interaction" flag | "It also catches permission requests. Our sample site asked for your location before you clicked anything." |
+| 2:00 to 2:15 | Privacy-friendly site, green grade, then the overview | "A site that keeps its promises gets a good grade, so the tool isn't just alarmist." |
+| 2:15 to 2:30 | Options page, then the README architecture diagram | "Analysis runs on your device. Only the policy page's text and links go to the AI provider, using your own key, with OpenRouter as a fallback. The grade itself comes from transparent rules, not from the AI." |
 
 ## Optional fallback beat (15 seconds)
 

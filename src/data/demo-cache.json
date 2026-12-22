@@ -1,0 +1,266 @@
+{
+  "thestar.com.my": {
+    "url": "https://www.thestar.com.my/Privacy",
+    "via": "Saved with the extension, prepared with an AI assistant",
+    "analyzedAt": "2026-12-22",
+    "analysis": {
+      "summary": [
+        "It collects what you type in, such as your name and phone number, plus details about your device.",
+        "It and outside companies use cookies and beacons to choose the ads you see.",
+        "It can pass your data to companies that work for it, including outside Malaysia.",
+        "It keeps your data for as long as it needs it, without giving a time limit.",
+        "You can write to its Data Protection Officer to have your data deleted."
+      ],
+      "sharesWithThirdParties": {
+        "value": "yes",
+        "quote": "We may disclose your Personal Data within Star Media Group and/or to the Data Processors"
+      },
+      "sellsData": {
+        "value": "unclear",
+        "quote": null
+      },
+      "usesAdvertisingTracking": {
+        "value": "yes",
+        "quote": "we and the Authorized Third Parties may use cookies and other tracking technologies to facilitate serving relevant advertisements to you"
+      },
+      "collectsLocation": {
+        "value": "yes",
+        "quote": "your mobile device’s global positioning system (GPS) signal or information about nearby WiFi access points and cell towers"
+      },
+      "dataCollected": [
+        {
+          "type": "Identity card or passport number",
+          "quote": "Identity card number or passport number"
+        },
+        {
+          "type": "Name, address and phone number",
+          "quote": "Name; Address; Phone number(s)"
+        },
+        {
+          "type": "Date of birth, email and gender",
+          "quote": "Date of birth; Email address; Gender"
+        },
+        {
+          "type": "Device details",
+          "quote": "your hardware model, IP address, other unique device identifiers, operating system version"
+        },
+        {
+          "type": "What you do on the site",
+          "quote": "the time and duration of your usage and other information about your interaction with content"
+        }
+      ],
+      "retention": {
+        "summary": "As long as necessary for its purposes. No fixed period.",
+        "quote": "will be retained by us as long as necessary for the fulfilment of the Purposes"
+      },
+      "userRights": [
+        {
+          "right": "See your data, possibly for a fee",
+          "quote": "you have the right to access your Personal Data held by us by paying a fee"
+        },
+        {
+          "right": "Correct your data",
+          "quote": "to request correction and/or to update your Personal Data"
+        },
+        {
+          "right": "Ask for deletion in writing",
+          "quote": "If you would like us to delete your Personal Data, you can write to our Data Protection Officer"
+        }
+      ],
+      "optOut": [
+        {
+          "step": "Use the unsubscribe button in marketing emails.",
+          "quote": "you may click on the “opt-out / unsubscribe” button so that you will be removed from our mailing lists",
+          "url": null
+        },
+        {
+          "step": "Turn off targeted ads in your phone’s settings.",
+          "quote": "Many mobile devices allow you to opt-out of targeted advertising for mobile applications",
+          "url": null
+        },
+        {
+          "step": "Block cookies in your browser.",
+          "quote": "If you wish to disable cookies, refer to your browser help menu",
+          "url": null
+        }
+      ]
+    }
+  },
+  "duckduckgo.com": {
+    "url": "https://duckduckgo.com/privacy",
+    "via": "Saved with the extension, prepared with an AI assistant",
+    "analyzedAt": "2026-12-22",
+    "analysis": {
+      "summary": [
+        "It says it does not track you or keep a history of your searches.",
+        "Your IP address is used briefly to show you the page and for security.",
+        "Search ads are based on what you searched for, not on who you are.",
+        "Optional features can need a little personal data, such as your email address."
+      ],
+      "sharesWithThirdParties": {
+        "value": "no",
+        "quote": "We don’t save or share your search, chat, or browsing history"
+      },
+      "sellsData": {
+        "value": "no",
+        "quote": "We do not sell your personal information."
+      },
+      "usesAdvertisingTracking": {
+        "value": "no",
+        "quote": "We don’t track you through cookies or any other storage methods."
+      },
+      "collectsLocation": {
+        "value": "unclear",
+        "quote": null
+      },
+      "dataCollected": [
+        {
+          "type": "IP address, browser type and language, used temporarily",
+          "quote": "your device sends some information about itself automatically, like its IP address, browser type, and language"
+        },
+        {
+          "type": "Searches, saved without anything that identifies you",
+          "quote": "we only save these anonymous search queries"
+        },
+        {
+          "type": "Email address, for optional features",
+          "quote": "Email Protection is an optional feature that requires your email address to function"
+        }
+      ],
+      "retention": {
+        "summary": "Only as long as needed for the stated purpose.",
+        "quote": "only keeping it for as long as necessary for the stated purpose"
+      },
+      "userRights": [
+        {
+          "right": "Request deletion or a copy of your data, depending on where you live",
+          "quote": "such as requesting deletion or a copy of your personal information"
+        }
+      ],
+      "optOut": [
+        {
+          "step": "Unsubscribe from the newsletter at any time.",
+          "quote": "You can also unsubscribe at any time, at which point we will delete it.",
+          "url": null
+        },
+        {
+          "step": "Use the Privacy Rights page.",
+          "quote": "please review our Privacy Rights page",
+          "url": "https://duckduckgo.com/duckduckgo-help-pages/r-legal/privacy-rights"
+        }
+      ]
+    }
+  },
+  "wikipedia.org": {
+    "url": "https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Privacy_policy",
+    "via": "Saved with the extension, prepared with an AI assistant",
+    "analyzedAt": "2026-12-22",
+    "analysis": {
+      "summary": [
+        "You can read and edit without giving your name or email address.",
+        "It says it never sells your data or shares it for marketing.",
+        "It can share data with your permission, for legal reasons and with companies that help run the sites.",
+        "Most personal data is deleted or made anonymous after 90 days."
+      ],
+      "sharesWithThirdParties": {
+        "value": "yes",
+        "quote": "When we share Personal Information with third parties for these purposes, we put reasonable technical and contractual protections in place"
+      },
+      "sellsData": {
+        "value": "no",
+        "quote": "We do not sell or rent your Personal Information, nor do we give it to others to sell you anything."
+      },
+      "usesAdvertisingTracking": {
+        "value": "unclear",
+        "quote": null
+      },
+      "collectsLocation": {
+        "value": "yes",
+        "quote": "If you consent, we can use GPS (and other technologies commonly used to determine location)"
+      },
+      "dataCollected": [
+        {
+          "type": "IP address, recorded temporarily",
+          "quote": "Your IP address is also automatically submitted to us, and we record it temporarily."
+        },
+        {
+          "type": "Location details inside photos you upload",
+          "quote": "the default setting on your mobile device typically includes the metadata in your photo or video upload"
+        },
+        {
+          "type": "Email address, only if you give it",
+          "quote": "you do not need to give us your name or email address"
+        }
+      ],
+      "retention": {
+        "summary": "Usually deleted or made anonymous after 90 days.",
+        "quote": "In most instances, Personal Information is deleted, aggregated or de-identified after 90 days."
+      },
+      "userRights": [
+        {
+          "right": "Ask to see or remove your data",
+          "quote": "If you would like to request access to or removal of your Personal Information, you may contact us."
+        }
+      ],
+      "optOut": [
+        {
+          "step": "Turn off location access in your phone’s settings.",
+          "quote": "you can consent to and/or deactivate our access to these location technologies at any time",
+          "url": null
+        }
+      ]
+    }
+  },
+  "localhost": {
+    "url": "http://localhost:4173/legal/privacy.html",
+    "via": "Sample site, saved with the extension",
+    "analyzedAt": "2026-12-22",
+    "analysis": {
+      "summary": [
+        "It collects your email address and the articles you read.",
+        "It says it shares nothing with outside companies.",
+        "It says it does not use advertising tracking.",
+        "It removes your data twelve months after your last visit."
+      ],
+      "sharesWithThirdParties": {
+        "value": "no",
+        "quote": "We do not share your personal information with third parties."
+      },
+      "sellsData": {
+        "value": "unclear",
+        "quote": null
+      },
+      "usesAdvertisingTracking": {
+        "value": "no",
+        "quote": "We don’t use advertising or cross-site tracking on our pages."
+      },
+      "collectsLocation": {
+        "value": "unclear",
+        "quote": null
+      },
+      "dataCollected": [
+        {
+          "type": "Email address and reading history",
+          "quote": "We collect your email address and the articles you read"
+        }
+      ],
+      "retention": {
+        "summary": "Twelve months after your last visit.",
+        "quote": "We keep your information for twelve months after your last visit"
+      },
+      "userRights": [
+        {
+          "right": "Delete your account",
+          "quote": "You can ask us to delete your account at any time."
+        }
+      ],
+      "optOut": [
+        {
+          "step": "Leave the newsletter from the choices page.",
+          "quote": "To opt out of our newsletter, use the choices page",
+          "url": "http://localhost:4173/legal/choices.html"
+        }
+      ]
+    }
+  }
+}

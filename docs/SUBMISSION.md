@@ -35,6 +35,8 @@ Objectives: make privacy understandable in under 30 seconds; show evidence rathe
 - Policy-versus-behavior mismatch flags
 - Transparent, rule-based grade
 - Provider fallback (OpenAI, then OpenRouter) and per-domain caching
+- Opt-out steps taken from the policy, with quotes
+- An on-device overview of which tracking companies see you across the sites you visit
 - Bring-your-own-key options page
 
 ## 7. Technologies and methods
@@ -55,7 +57,7 @@ Consumer privacy literacy, journalism and research on tracking practices, and a 
 
 ## 10. Current status and future improvements
 
-**Status:** [update at submission: which of F1 to F10 are working]
+**Status:** a working Chrome extension with features F1 to F13. 36 unit tests and 8 end-to-end checks in real Chrome pass. Live AI calls have been tested with simulated replies only. **[update after testing with a real key]**
 
 **Future:** fingerprinting and security-header checks, Firefox support, a shareable report format, multi-language policies, a larger audited tracker dataset, an on-device model option so no text leaves the machine.
 
@@ -69,7 +71,7 @@ Consumer privacy literacy, journalism and research on tracking practices, and a 
 | Scoring rules | `docs/SCORING.md` |
 | AI and resource disclosure | `docs/AI_DISCLOSURE.md` |
 | Demo video | [add link] |
-| Screenshots | `docs/screenshots/` [add] |
+| Screenshots | `docs/screenshots/` |
 | Installation | README, "Install" section |
 
 ## Final checklist
@@ -79,9 +81,9 @@ Consumer privacy literacy, journalism and research on tracking practices, and a 
 - [ ] Problem and solution explained
 - [ ] Repository public and accessible without login
 - [ ] Demo video uploaded, link works, no API keys visible
-- [ ] Screenshots of grade, mismatch flag and permission flag added
+- [x] Screenshots of grade, mismatch flag and permission flag added
 - [ ] `AI_DISCLOSURE.md` reviewed and **[confirm]** markers resolved
-- [ ] README status table matches what works
-- [ ] Tracker Radar attribution and license check done
+- [x] README status table matches what works
+- [x] Tracker Radar attribution and license check done
 - [ ] No secrets in the repository or git history (`git log -p | grep -i "sk-"`)
 - [ ] Extension loads from a fresh clone following the README steps
