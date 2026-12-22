@@ -70,7 +70,7 @@ Then open `chrome://extensions`, turn on **Developer mode**, click **Load unpack
 - **It checks promises against behavior.** Comparing the policy with what the site does is the core idea, and the part existing tools don't do.
 - **The AI doesn't decide the grade.** AI only reads the policy and extracts claims. The grade and the mismatch flags come from fixed, visible rules.
 - **Claims are verified.** If the AI quotes something that isn't in the policy, that claim is discarded.
-- **Private by design.** Behavior analysis happens in your browser. Only the text of one privacy policy, and the links on that page, are sent to an AI provider, using your own API key. Your browsing history is never sent anywhere.
+- **Private by design.** Behavior analysis happens in your browser. The AI provider gets the text of one privacy policy and the links on that page. If you use the Ask tab, it also gets your question, recent chat, and short parts of the report and policy. Both use your own API key. Your browsing history is never sent anywhere.
 
 ## Limitations
 

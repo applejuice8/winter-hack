@@ -26,7 +26,7 @@ A toolbar popup in Chrome (about 380 to 420 px wide) opened on the page being ju
 - Observed behavior: third-party trackers grouped by company and category, cookies, permission requests (location, camera, microphone, notifications) and whether they happened before any user interaction.
 - Policy summary with verified quotes. A claim whose quote is not found in the policy text is dropped and counted.
 - Mismatch flags where the policy and the behavior disagree. Silence in a policy is not a claim and never creates a mismatch.
-- Privacy: behavior analysis is local, only policy text goes to OpenAI (OpenRouter fallback) using the user's own key, no telemetry.
+- Privacy: behavior analysis is local, only policy text and links, plus Ask tab questions with recent chat and parts of the report, go to OpenAI (OpenRouter fallback) using the user's own key, no telemetry.
 - Known limits to state honestly: AI can be wrong, JavaScript-only policies may not be read, server-side tracking is invisible, the grade is a heuristic and not legal advice.
 
 ## Evidence on Hand

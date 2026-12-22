@@ -80,7 +80,8 @@ PermissionLens is a Chrome extension that gives a plain-language privacy report 
 
 - Browsing history and URLs of visited pages are never sent anywhere.
 - The Overview stores site names, company names and dates on the device only. The user can clear it.
-- Only the text of one privacy policy, and the links on that page, are sent to the LLM, and only when the user opens the popup on that site.
+- The text of one privacy policy and the links on that page are sent to the LLM only when the user opens the popup on that site.
+- The Ask tab sends the question, recent chat, and chosen passages of the report and policy, only when the user asks something.
 - API keys are stored in `chrome.storage.local` and never in the repository or the bundle.
 - No telemetry.
 - The README and `AI_DISCLOSURE.md` say plainly where data goes.
