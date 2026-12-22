@@ -9,6 +9,7 @@ import { clearCache, countCache, readBundled, readCache, writeCache } from "./po
 import { scorePage } from "./scoring";
 import { clearLedger, recordCompany, summarizeLedger } from "./siteLedger";
 import { applyPermission, applyResourceHosts, ensureTab, startObserving, updateTab, type TabState } from "./tabState";
+import { trackingOwner } from "./trackers";
 import { verifyAnalysis } from "./verify";
 
 // Content scripts can read storage.local by default, and it holds the API keys.
@@ -27,6 +28,13 @@ async function refresh(state: TabState) {
 }
 
 async function paintBadge(tabId: number, state: TabState) {
+  if (state.problem) {
+    await Promise.all([
+      chrome.action.setBadgeText({ tabId, text: "" }),
+      chrome.action.setTitle({ tabId, title: "PermissionLens: this page did not load" }),
+    ]).catch(() => {}); // The tab was closed.
+    return;
+  }
   await refresh(state);
   const { grade, behaviorOnly } = scorePage(state.observed, state.policy);
   try {
@@ -51,9 +59,15 @@ startObserving((tabId, state) => void paintBadge(tabId, state));
 async function report(tabId: number): Promise<Report | null> {
   const state = await ensureTab(tabId);
   if (!state) return null;
-  await refresh(state);
+  if (!state.problem) await refresh(state);
   const { observed, partial, policyUrl, policy } = state;
-  return { observed, partial, policyUrl: policyUrl ?? null, policy, score: scorePage(observed, policy) };
+  return {
+    observed, partial, policy,
+    problem: state.problem ?? null,
+    owner: trackingOwner(observed.site),
+    policyUrl: policyUrl ?? null,
+    score: scorePage(observed, policy),
+  };
 }
 
 /** Applies a policy result only if the tab is still on the same site. */
@@ -92,8 +106,8 @@ async function analyze(m: Extract<Message, { type: "policy/analyze" }>): Promise
 }
 
 async function overview(): Promise<OverviewData> {
-  const [ledger, cookieCompanies] = await Promise.all([summarizeLedger(), scanCookies()]);
-  return { ...ledger, cookieCompanies };
+  const [ledger, cookies] = await Promise.all([summarizeLedger(), scanCookies()]);
+  return { ...ledger, ...cookies };
 }
 
 async function fromPage(m: Message, tabId: number, pageUrl: string): Promise<void> {

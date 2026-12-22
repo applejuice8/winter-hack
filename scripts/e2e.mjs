@@ -47,6 +47,25 @@ try {
     assert.equal(await worker.evaluate((t) => chrome.action.getBadgeText({ tabId: t }), tabId), "F");
   });
 
+  await step("a link that returns no page keeps the current report", async () => {
+    await site.evaluate(() => { location.href = "/no-content"; });
+    await sleep(800);
+    assert.equal(await worker.evaluate((t) => chrome.action.getBadgeText({ tabId: t }), tabId), "F");
+    await until(popup, "Criteo");
+  });
+
+  await step("a page that did not load is not graded", async () => {
+    const broken = await browser.newPage();
+    // Nothing listens on this port, so Chrome shows its error page.
+    await broken.goto("http://closed.permissionlens-c.com:59999/").catch(() => {});
+    await sleep(500); // goto gives up before the error page is in place.
+    const failed = await openPopup(await tabIdOf("closed.permissionlens-c.com"));
+    await until(failed, "This page did not load");
+    assert.ok(!(await text(failed)).includes("/ 100"));
+    await failed.close();
+    await broken.close();
+  });
+
   await step("the policy is read, checked and compared", async () => {
     await worker.evaluate(() => {
       const claim = (value, quote = null) => ({ value, quote });

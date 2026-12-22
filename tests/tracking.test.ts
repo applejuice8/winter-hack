@@ -1,6 +1,7 @@
 import { beforeAll, expect, test, vi } from "vitest";
-import { groupTrackerCookies, summarizeCookies } from "../src/background/cookieScan";
-import { lookupOutsideTracker, lookupTracker } from "../src/background/trackers";
+import { groupTrackerCookies, sitesWithTrackerCookies, summarizeCookies } from "../src/background/cookieScan";
+import { lookupOutsideTracker, lookupTracker, trackingOwner } from "../src/background/trackers";
+import { TRACKER_COOKIE_NAMES } from "../src/data/cookieNames";
 import { isCountable, isLocalHost, siteOf } from "../src/shared/domain";
 import { fakeArea, observed } from "./helpers";
 
@@ -61,6 +62,42 @@ test("domains", () => {
   expect(["example.com", "8.8.8.8"].some(isLocalHost)).toBe(false);
   expect(["localhost", "8.8.8.8", "printer"].some(isCountable)).toBe(false);
   expect(isCountable("www.example.com")).toBe(true);
+});
+
+test("pages that never loaded are told apart from downloads and cancelled clicks", () => {
+  const https = { host: "old.example.com", secure: true };
+  expect(tab.isHttpWarning(https, "http://old.example.com/")).toBe(true);
+  expect(tab.isHttpWarning(https, "https://old.example.com/")).toBe(false);
+  expect(tab.isHttpWarning(https, "http://elsewhere.com/")).toBe(false);
+  expect(tab.isHttpWarning({ ...https, secure: false }, "http://old.example.com/")).toBe(false);
+  expect(tab.isHttpWarning(undefined, "http://old.example.com/")).toBe(false);
+
+  const type = (value: string) => [{ name: "Content-Type", value }];
+  expect(tab.replacesPage(200, type("text/html; charset=utf-8"))).toBe(true);
+  expect(tab.replacesPage(404)).toBe(true);
+  expect(tab.replacesPage(204)).toBe(false);
+  expect(tab.replacesPage(200, type("application/zip"))).toBe(false);
+  expect(tab.replacesPage(200, [...type("text/html"), { name: "content-disposition", value: "attachment; filename=r.html" }])).toBe(false);
+});
+
+test("tracking companies that run a site are named", () => {
+  expect(trackingOwner("youtube.com")).toBe("Google");
+  expect(trackingOwner("wikipedia.org")).toBeNull();
+});
+
+test("websites with tracking cookies, each once", () => {
+  const c = (domain: string, name: string, topLevelSite?: string) => ({ domain, name, partitionKey: topLevelSite ? { topLevelSite } : undefined });
+  expect(sitesWithTrackerCookies([
+    c(".news.com", "_ga"), c("www.news.com", "_fbp"), c("shop.co.uk", "_ga_AB12"),
+    c(".criteo.com", "uid", "https://magazine.com"), // partitioned to the site it was set on
+    c(".doubleclick.net", "IDE"), // could be from any site
+    c(".youtube.com", "_ga"), // Google's own site
+    c("localhost", "_ga"), c("plain.org", "session"),
+  ])).toEqual(["magazine.com", "news.com", "shop.co.uk"]);
+});
+
+test("every known cookie name points to a listed tracker", () => {
+  for (const [, domain] of TRACKER_COOKIE_NAMES) expect(lookupTracker(domain), domain).not.toBeNull();
 });
 
 test("cookies", () => {

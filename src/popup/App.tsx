@@ -1,6 +1,6 @@
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { Icon } from "../shared/Icon";
-import type { Grade, Report } from "../shared/types";
+import type { Grade, LoadProblem, Report } from "../shared/types";
 import { BehaviorTab } from "./components/BehaviorTab";
 import { Overview } from "./components/Overview";
 import { PolicyTab } from "./components/PolicyTab";
@@ -33,10 +33,25 @@ function GradeBlock({ report, reload }: { report: Report; reload: () => void }) 
           )}
         </div>
       </div>
+      {report.owner && <p className="note gap"><b>{report.owner} runs this site</b> and tracks people on other sites. What it collects here is not part of the grade.</p>}
       <div className="scale" role="img" aria-label={`Grade scale, current grade ${score.grade}`}>
         {(["A", "B", "C", "D", "F"] satisfies Grade[]).map((g) => <span key={g} className={g === score.grade ? "on" : ""}>{g}</span>)}
       </div>
     </section>
+  );
+}
+
+/** Chrome is showing its own page, so a grade would say something about a site that never loaded. */
+function NotLoaded({ host, problem }: { host: string; problem: LoadProblem }) {
+  return (
+    <div className="center" role="status">
+      <Icon name="alert" />
+      {problem === "insecure" ? (
+        <><h2>Chrome stopped this page</h2><p>Chrome could not open a secure connection to <b>{host}</b>, so the page has not loaded. If you choose to continue, PermissionLens will check it.</p></>
+      ) : (
+        <><h2>This page did not load</h2><p>Chrome could not open <b>{host}</b>, so there is nothing to check.</p></>
+      )}
+    </div>
   );
 }
 
@@ -68,7 +83,7 @@ export function App() {
         <button className="iconbtn" onClick={() => setOverview(true)} aria-label="Your overview" title="Your overview"><Icon name="globe" /></button>
         <button className="iconbtn" onClick={openOptions} aria-label="Settings" title="Settings"><Icon name="sliders" /></button>
       </header>
-      {report ? (
+      {report?.problem ? <NotLoaded host={report.observed.host} problem={report.problem} /> : report ? (
         <>
           <GradeBlock report={report} reload={reload} />
           <div className="tabs" role="tablist" ref={tabs} onKeyDown={onKey}>

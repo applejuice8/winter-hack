@@ -106,8 +106,15 @@ export type Score = {
   notes: string[];
 };
 
+/** Why Chrome shows its own page. "insecure" is its warning before opening a site over HTTP. */
+export type LoadProblem = "insecure" | "failed";
+
 export type Report = {
   observed: Observed;
+  /** Set when the site never loaded, so there is nothing to grade. */
+  problem: LoadProblem | null;
+  /** The tracking company that runs this site, such as Google on YouTube. */
+  owner: string | null;
   /** The page loaded before the extension was watching, so counts may be too low. */
   partial: boolean;
   policyUrl: string | null;
@@ -122,6 +129,8 @@ export type OverviewData = {
   topCompanies: { company: string; sites: string[] }[];
   /** Null when the cookie scan failed. */
   cookieCompanies: { company: string; cookieCount: number }[] | null;
+  /** Websites known to hold tracking cookies, including visits from before install. */
+  cookieSites: string[];
 };
 
 export type ProviderName = "openai" | "openrouter";

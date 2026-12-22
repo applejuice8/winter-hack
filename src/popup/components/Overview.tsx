@@ -50,6 +50,14 @@ export function Overview({ back }: { back: () => void }) {
             {cookies && (
               <div>
                 <h2>Already in your browser</h2>
+                {data.cookieSites.length > 0 && (
+                  <div className="ledger">
+                    <details>
+                      <summary><Icon name="chev" className="chev" /><span className="lbl">{plural(data.cookieSites.length, "website has", "websites have")} tracking cookies on you</span></summary>
+                      <p className="sites">{data.cookieSites.join(", ")}</p>
+                    </details>
+                  </div>
+                )}
                 {cookies.length ? (
                   <div className="ledger">
                     <details>

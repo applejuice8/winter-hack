@@ -73,7 +73,7 @@ export function clearLedger(): Promise<void> {
   return enqueue(() => chrome.storage.local.set({ [KEY]: empty() }));
 }
 
-export async function summarizeLedger(): Promise<Omit<OverviewData, "cookieCompanies">> {
+export async function summarizeLedger(): Promise<Omit<OverviewData, "cookieCompanies" | "cookieSites">> {
   const ledger = await enqueue(read);
   const byCompany = new Map<string, string[]>();
   let sitesWithTrackers = 0;

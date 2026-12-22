@@ -1,5 +1,5 @@
 import { hostOf, isCountable, isLocalHost, siteOf } from "../shared/domain";
-import type { Observed, PermissionEvent, PermissionKind, PolicyState, TrackerMatch } from "../shared/types";
+import type { LoadProblem, Observed, PermissionEvent, PermissionKind, PolicyState, TrackerMatch } from "../shared/types";
 import { recordCompany, recordVisit } from "./siteLedger";
 import { lookupOutsideTracker, lookupOwner } from "./trackers";
 
@@ -10,6 +10,8 @@ export type TabState = {
   /** undefined until the content script has looked. */
   policyUrl?: string | null;
   policy: PolicyState;
+  /** Chrome shows its own warning or error page instead of the site. */
+  problem?: LoadProblem;
 };
 
 type Listener = (tabId: number, state: TabState) => void;
@@ -117,9 +119,31 @@ export async function updateTab(tabId: number, change: (state: TabState) => void
   return state;
 }
 
-function reset(tabId: number, url: string, partial: boolean) {
+type Opening = { host: string; secure: boolean };
+/** The page each tab is trying to open. Only needed for a moment, so it is not saved. */
+const opening = new Map<number, Opening>();
+
+/**
+ * Chrome tries HTTPS first. If that does not work, it shows its warning at the
+ * http:// address, often without reporting an error.
+ */
+export function isHttpWarning(last: Opening | undefined, url: string): boolean {
+  return last !== undefined && last.secure && url.startsWith("http:") && hostOf(url) === last.host;
+}
+
+/** False for downloads and empty responses, which leave the current page in place. */
+export function replacesPage(statusCode: number, headers: { name: string; value?: string }[] = []): boolean {
+  if (statusCode === 204 || statusCode === 205) return false;
+  const header = (name: string) => headers.find((h) => h.name.toLowerCase() === name)?.value?.toLowerCase() ?? "";
+  if (header("content-disposition").startsWith("attachment")) return false;
+  const type = header("content-type");
+  return !type || /^(text|image|audio|video)\/|xml|json|pdf/.test(type);
+}
+
+function reset(tabId: number, url: string, partial: boolean, problem?: LoadProblem) {
   const state = newTabState(url, partial);
   if (state) {
+    state.problem = problem;
     tabs.set(tabId, state);
     changed(tabId);
   } else {
@@ -137,9 +161,13 @@ export function startObserving(listener: Listener) {
   chrome.webRequest.onBeforeRequest.addListener((d) => {
     if (d.tabId < 0 || isPrerender(d)) return undefined;
     void ready.then(() => {
-      if (d.type === "main_frame") return reset(d.tabId, d.url, false);
-      const state = tabs.get(d.tabId);
       const host = hostOf(d.url);
+      if (d.type === "main_frame") {
+        // Not a new page yet: this may still be a download, a cancelled click or an error.
+        if (host) opening.set(d.tabId, { host, secure: d.url.startsWith("https:") });
+        return;
+      }
+      const state = tabs.get(d.tabId);
       if (!state || !host) return;
       // A late request from the previous page must not count against this one.
       if (d.frameId === 0 && d.initiator && hostOf(d.initiator) !== state.observed.host) return;
@@ -150,25 +178,43 @@ export function startObserving(listener: Listener) {
     return undefined;
   }, filter);
 
-  chrome.webRequest.onCompleted.addListener(
+  const pages: chrome.webRequest.RequestFilter = { ...filter, types: ["main_frame"] };
+  chrome.webRequest.onResponseStarted.addListener(
     (d) => {
-      const host = hostOf(d.url);
-      if (d.tabId >= 0 && !isPrerender(d) && host && isCountable(host)) void recordVisit(siteOf(host));
+      if (d.tabId < 0 || isPrerender(d)) return;
+      void ready.then(() => {
+        opening.delete(d.tabId);
+        if (!replacesPage(d.statusCode, d.responseHeaders)) return;
+        reset(d.tabId, d.url, false);
+        const host = hostOf(d.url);
+        if (host && isCountable(host)) void recordVisit(siteOf(host));
+      });
     },
-    { ...filter, types: ["main_frame"] },
+    pages,
+    ["responseHeaders"],
   );
+
+  chrome.webRequest.onErrorOccurred.addListener((d) => {
+    // Aborted means cancelled, or Chrome's HTTP warning, which onUpdated handles below.
+    if (d.tabId < 0 || isPrerender(d) || d.error === "net::ERR_ABORTED") return;
+    void ready.then(() => {
+      if (opening.has(d.tabId)) reset(d.tabId, d.url, false, "failed");
+    });
+  }, pages);
 
   // Covers pages that appear without a main request: back/forward cache and prerendering.
   chrome.tabs.onUpdated.addListener((tabId, info) => {
     const url = info.url;
     if (!url) return;
     void ready.then(() => {
-      if (tabs.get(tabId)?.observed.host !== hostOf(url)) reset(tabId, url, true);
+      if (isHttpWarning(opening.get(tabId), url)) reset(tabId, url, false, "insecure");
+      else if (tabs.get(tabId)?.observed.host !== hostOf(url)) reset(tabId, url, true);
     });
   });
 
   chrome.tabs.onRemoved.addListener((tabId) => {
     void ready.then(() => {
+      opening.delete(tabId);
       tabs.delete(tabId);
       void chrome.storage.session.remove(KEY + tabId);
     });

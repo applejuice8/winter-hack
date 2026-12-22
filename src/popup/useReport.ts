@@ -32,7 +32,7 @@ export function useReport() {
     const next = await send({ type: "report/get", tabId: id });
     setReport(next);
     // On a partly seen page the policy link was never looked for, so "no policy" would be a guess.
-    if (!next || next.partial || next.policy.status !== "pending") return;
+    if (!next || next.problem || next.partial || next.policy.status !== "pending") return;
     if (started.current === next.observed.site) return;
     // Without a link, wait for the page to finish loading, because the link may still appear.
     // Ad-heavy pages can take a minute to finish, so do not wait once there is one.

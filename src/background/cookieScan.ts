@@ -1,6 +1,7 @@
 import type { CookieSummary, Observed, OverviewData } from "../shared/types";
-import { siteOf } from "../shared/domain";
-import { lookupOwner, lookupTracker } from "./trackers";
+import { TRACKER_COOKIE_NAMES } from "../data/cookieNames";
+import { hostOf, isCountable, siteOf } from "../shared/domain";
+import { lookupOutsideTracker, lookupOwner, lookupTracker } from "./trackers";
 
 type Cookie = Pick<chrome.cookies.Cookie, "domain" | "name" | "sameSite" | "expirationDate">;
 
@@ -16,11 +17,26 @@ export function groupTrackerCookies(cookies: Pick<Cookie, "domain">[]) {
     .sort((a, b) => b.cookieCount - a.cookieCount || a.company.localeCompare(b.company));
 }
 
-export async function scanCookies(): Promise<OverviewData["cookieCompanies"]> {
+/** Websites that hold tracking cookies. Most cookies on a tracker's own domain do not say which site set them. */
+export function sitesWithTrackerCookies(cookies: Pick<chrome.cookies.Cookie, "domain" | "name" | "partitionKey">[]): string[] {
+  const sites = new Set<string>();
+  for (const { domain, name, partitionKey } of cookies) {
+    // A partitioned cookie records the site it was set on. Otherwise only a known name, such as _ga, ties it to one.
+    const partition = hostOf(partitionKey?.topLevelSite ?? "");
+    const trackerDomain = partition ? domain : TRACKER_COOKIE_NAMES.find(([known]) => known.test(name))?.[1];
+    const host = partition ?? domain.replace(/^\./, "");
+    if (trackerDomain && isCountable(host) && lookupOutsideTracker(trackerDomain, host)) sites.add(siteOf(host));
+  }
+  return [...sites].sort();
+}
+
+export async function scanCookies(): Promise<Pick<OverviewData, "cookieCompanies" | "cookieSites">> {
   try {
-    return groupTrackerCookies(await chrome.cookies.getAll({}));
+    // An empty partitionKey asks for partitioned and ordinary cookies together.
+    const cookies = await chrome.cookies.getAll({ partitionKey: {} });
+    return { cookieCompanies: groupTrackerCookies(cookies), cookieSites: sitesWithTrackerCookies(cookies) };
   } catch {
-    return null;
+    return { cookieCompanies: null, cookieSites: [] };
   }
 }
 
