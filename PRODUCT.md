@@ -7,7 +7,7 @@
 web
 
 ## Stack
-Chrome Manifest V3 extension. TypeScript, React, Vite with `@crxjs/vite-plugin`. Chrome only. Confirmed with the owner during planning (see `docs/ARCHITECTURE.md`).
+Chrome Manifest V3 extension. TypeScript, React, plain Vite. Chrome only. Confirmed with the owner during planning (see `docs/ARCHITECTURE.md`).
 
 ## Users
 Everyday internet users deciding whether to give a website their data, in the few seconds after a page loads. Secondary: parents, older adults and students signing up for services; journalists and researchers who want evidence of privacy claims that do not hold up. They are not security experts and will not read a policy.

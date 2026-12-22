@@ -16,7 +16,7 @@ PermissionLens is a Chrome (Manifest V3) extension that compares a website's pri
 
 ## Stack
 
-TypeScript, React (popup and options), Vite with `@crxjs/vite-plugin`, `zod`, `tldts`, Vitest. If CRXJS causes problems, plain Vite with multiple entry points is an accepted fallback.
+TypeScript, React (popup and options), plain Vite (`scripts/build.mjs`), `zod`, `tldts`, Vitest, and `puppeteer-core` for the end-to-end test.
 
 ## Working principles
 
@@ -34,7 +34,7 @@ These came out of planning. Change them if you find a better approach, and note 
 - **Verify quotes.** A policy claim counts only if its quote appears in the fetched policy text. Otherwise treat it as `unclear` and count it as unverified.
 - **Silence is not a claim.** A policy value of `unclear` never triggers a mismatch.
 - **Show evidence.** Every deduction and flag should point to its evidence (policy quote, request, or API call).
-- **Privacy first.** Never send browsing history, URLs of visited pages, cookies or user identifiers anywhere. Only the policy text goes to the LLM. No telemetry.
+- **Privacy first.** Never send browsing history, URLs of visited pages, cookies or user identifiers anywhere. Only the policy text and the links on that page go to the LLM. No telemetry.
 - **Per-tab state lives in `chrome.storage.session`.** MV3 service workers are killed when idle, so in-memory state is not safe.
 - **Observe, do not block.** Use non-blocking `webRequest`. Blocking trackers is out of scope.
 - **Fetch and parse policy HTML in the popup**, since service workers have no `DOMParser`.
@@ -48,14 +48,16 @@ These came out of planning. Change them if you find a better approach, and note 
 - Small modules with clear names. Match the layout in `docs/ARCHITECTURE.md` unless there is a reason not to.
 - Comments explain why, not what.
 
-## Commands (planned, verify once `package.json` exists)
+## Commands
 
 ```bash
 npm install
 npm run build:trackers   # download and trim DuckDuckGo Tracker Radar
-npm run dev              # dev build with reload
+npm run dev              # rebuild on change (reload the extension yourself)
 npm run build            # production build into dist/
 npm test                 # Vitest
+npm run test:e2e         # checks dist/ in the installed Chrome
+npm run sample           # invented test site on localhost:4173
 ```
 
 Load `dist/` through `chrome://extensions` with Developer mode on. Test the production build before recording the demo.
@@ -75,4 +77,4 @@ Load `dist/` through `chrome://extensions` with Developer mode on. Test the prod
 
 ## Out of scope unless asked
 
-Firefox or Safari support, a backend or accounts, analytics, tracker blocking, legal-compliance judgments, peer comparison, visit history.
+Firefox or Safari support, a backend or accounts, analytics, tracker blocking, legal-compliance judgments, peer comparison.

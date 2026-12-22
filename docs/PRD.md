@@ -53,13 +53,20 @@ PermissionLens is a Chrome extension that gives a plain-language privacy report 
 | F9 | LLM fallback | OpenAI is tried first. On rate limit, server error, network error or missing key, OpenRouter is used. |
 | F10 | Summary cache | Per-domain cache. A few demo sites ship pre-cached. |
 
+### Added after planning
+| ID | Feature | Acceptance criteria |
+|---|---|---|
+| F11 | Site count | Counts visited sites that contacted tracking companies, from install onwards. |
+| F12 | Existing trackers | Lists tracking companies that already have cookies in this browser. |
+| F13 | Opt-out steps | Shows how to opt out according to the policy, with a verified quote. |
+
 ### Stretch (only if time remains)
 - Fingerprinting detection (canvas, WebGL, audio).
 - Mixed-content and security-header checks.
 - Export a report as Markdown.
 
 ### Cut
-- Peer comparison, local visit history.
+- Peer comparison.
 
 ## 6. User flow
 
@@ -72,7 +79,8 @@ PermissionLens is a Chrome extension that gives a plain-language privacy report 
 ## 7. Privacy requirements
 
 - Browsing history and URLs of visited pages are never sent anywhere.
-- Only the text of one privacy policy is sent to the LLM, and only when the user opens the popup on that site.
+- The Overview stores site names, company names and dates on the device only. The user can clear it.
+- Only the text of one privacy policy, and the links on that page, are sent to the LLM, and only when the user opens the popup on that site.
 - API keys are stored in `chrome.storage.local` and never in the repository or the bundle.
 - No telemetry.
 - The README and `AI_DISCLOSURE.md` say plainly where data goes.
