@@ -27,15 +27,24 @@ If the policy has not been analyzed (no key, no policy found, or still loading),
 | B5 | Third-party cookie with lifetime over 1 year | -3 each | -10 |
 | B6 | Page served over HTTP | -30 | n/a |
 
+How the behavior rules count:
+
+- **A company that owns the site is not an outside company.** Google does not count on YouTube. This applies to the grade, the cookies and the Overview.
+- Each company counts once. If it has both advertising and analytics domains on the page, it counts as advertising.
+- "Before any interaction" means no click or key press yet, on the page or in the frame that asked. Each kind of permission counts once.
+- B5 looks only at cookies that can be sent from inside another site's page (`SameSite=None`).
+- B6 does not apply to pages on your own computer or local network.
+- Files Chrome already holds in memory are counted too, so reloading a page does not improve its grade.
+
 Stretch: fingerprinting call (-10 per technique, cap -20), mixed content (-5).
 
-Advertising versus analytics comes from Tracker Radar categories (for example "Ad Motivated Tracking", "Advertising" versus "Analytics", "Session Replay").
+Advertising versus analytics comes from Tracker Radar categories ("Ad Motivated Tracking" versus "Analytics", "Session Replay" and similar). Content delivery networks and consent tools do not count. `scripts/build-tracker-db.mjs` has the exact mapping, including four manual corrections such as counting Google Tag Manager as analytics.
 
 ## Policy deductions
 
 | Code | Condition | Points |
 |---|---|---|
-| P1 | No privacy policy found | -15 |
+| P1 | No privacy policy found (no link, and `/privacy` and `/privacy-policy` both return 404) | -15 |
 | P2 | Policy says it sells personal data | -15 |
 | P3 | Policy states no retention period (`unclear`) | -3 |
 | P4 | Policy lists no deletion right | -5 |
@@ -55,7 +64,7 @@ When the policy value is `unclear`, M1 and M2 do not fire, because silence is no
 
 ## Quote verification
 
-A policy claim counts only if its `quote` appears in the fetched text after normalizing whitespace and case. A claim whose quote fails verification is treated as `unclear` and counted in "N claims could not be verified". This stops a hallucinated "we do not share your data" from creating a false mismatch.
+A policy claim counts only if its `quote` appears in the fetched text after normalizing whitespace and case. A claim whose quote fails verification is treated as `unclear` and counted in "N claims could not be verified". A "no" answer must also have a quote that denies something ("not", "never", "without"). This stops a hallucinated "we do not share your data" from creating a false mismatch.
 
 ## Worked example
 
