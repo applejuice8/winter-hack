@@ -99,7 +99,7 @@ export function App() {
       <ul className="card points">
         <li><Icon name="check" /><span><b>Optional.</b> Every other check works without a key.</span></li>
         <li><Icon name="key" /><span><b>Your own account.</b> A key is like a password for an AI account. It is stored on this device only, and the AI company bills you for what it reads. One key is enough.</span></li>
-        <li><Icon name="lock" /><span><b>Only the policy is sent.</b> Its text and links, when you open the popup on a site. The AI company can tell whose policy it is, but never gets your browsing history.</span></li>
+        <li><Icon name="lock" /><span><b>What is sent.</b> When you open the popup on a site, the policy’s text and links. When you use the Ask tab, your question, recent chat, and parts of the report and policy. The AI company can tell whose policy it is, but never gets your browsing history.</span></li>
       </ul>
       <Provider order={1} name="openai" title="OpenAI" placeholder="sk-…" settings={settings} save={save}
         hint="Used first." keysUrl="https://platform.openai.com/api-keys" />
