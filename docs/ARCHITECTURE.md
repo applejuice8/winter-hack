@@ -9,7 +9,7 @@
 | UI | React (popup and options page) | Fast to build, familiar |
 | Validation | `zod` | Validates LLM JSON and stored settings |
 | Domain parsing | `tldts` | Correct eTLD+1 for first-party versus third-party checks |
-| Tracker data | DuckDuckGo Tracker Radar (trimmed) | Maps domain to company and category |
+| Tracker data | DuckDuckGo Tracker Blocklist, built from Tracker Radar (trimmed) | Maps domain and URL to company and category |
 
 Fallback if CRXJS gives trouble on the current Vite version: plain Vite with multiple entry points and a hand-written `manifest.json`.
 
@@ -57,11 +57,23 @@ flowchart LR
 7. **Judge.** `mismatch.ts` and `scoring.ts` take the validated policy JSON plus the tab's observed behavior and produce findings and the grade. No LLM is involved in this step.
 8. **Render.** The popup shows grade, deductions, summary, behavior and mismatches.
 
+## Overview: counting websites
+
+The Overview shows two numbers that are never added together.
+
+- **Websites with tracking cookies (works on day one).** `cookieScan.ts` reads every cookie's name and domain. A tracker cookie stored under a website's own name (such as `_ga` or `_fbp`), or a partitioned tracker cookie, says which website it belongs to. Cookies on a tracker's own domain do not, so those companies are listed separately.
+- **Sites visited since install.** `siteLedger.ts` records which tracking companies each site contacted.
+
+## Pages that need care
+
+`tabState.ts` handles late requests from the previous page, downloads, prerendered pages, and pages served by a site's own service worker. If a page was already loading when the extension was installed, the popup asks for a reload, because a partial result would look too good. If Chrome shows its own warning or error page, the popup says the page did not load.
+
 ## State and storage
 
 | Data | Where | Lifetime |
 |---|---|---|
 | Per-tab request log, permission events, policy candidate | `chrome.storage.session` (service workers are killed when idle, so in-memory state is not safe) | Cleared on tab close or navigation |
+| `siteLedger`: site names, tracking companies and dates | `chrome.storage.local` | Until the user clears the list |
 | API keys, model names | `chrome.storage.local` | Until the user removes them |
 | Policy analysis cache | `chrome.storage.local`, keyed by domain, with a content hash | 7 days. Bundled demo entries do not expire. |
 
@@ -104,9 +116,8 @@ A 401 from OpenAI is shown to the user as "OpenAI key rejected" and also trigger
 |---|---|
 | `webRequest` | Observe requests (no blocking) |
 | `storage` | Settings, cache, tab state |
-| `cookies` | Read cookie lifetimes for contacted domains |
-| `activeTab`, `tabs` | Identify the active tab and its URL |
-| `host_permissions: <all_urls>` | Observe requests on any site and fetch policy pages cross-origin |
+| `cookies` | Read cookie lifetimes for contacted domains, and count websites with tracking cookies |
+| `host_permissions: <all_urls>` | Observe requests on any site, read the active tab's URL, and fetch policy pages cross-origin |
 
 This is a broad permission set. The README explains why each is needed and that nothing leaves the device except policy text.
 
@@ -114,12 +125,14 @@ This is a broad permission set. The README explains why each is needed and that 
 
 ```
 src/
-  background/   index.ts  tabState.ts  trackers.ts  llm.ts  scoring.ts  mismatch.ts
-  content/      isolated.ts  main-world.ts
-  popup/        App.tsx  components/
-  options/      App.tsx
-  shared/       types.ts  schema.ts  messages.ts
-  data/         trackers.json  demo-cache.json
+  background/   index.ts  tabState.ts  trackers.ts  scoring.ts  report.ts
+                siteLedger.ts  cookieScan.ts
+                llm.ts  mismatch.ts  (planned)
+  content/      isolated.ts  main-world.ts  (planned)
+  popup/        App.tsx  SiteView.tsx  OverviewView.tsx  ui.tsx  popup.css
+  options/      App.tsx  (planned)
+  shared/       types.ts  messages.ts
+  data/         trackers.json  cookieNames.ts  demo-cache.json (planned)
 scripts/        build-tracker-db.mjs
 docs/           PRD.md  ARCHITECTURE.md  SCORING.md  PLAN.md
                 AI_DISCLOSURE.md  DEMO_SCRIPT.md  SUBMISSION.md
@@ -127,4 +140,4 @@ docs/           PRD.md  ARCHITECTURE.md  SCORING.md  PLAN.md
 
 ## Third-party data
 
-DuckDuckGo Tracker Radar is published under CC BY-NC-SA 4.0 (verify on the repository before any commercial use). It is fine for this hackathon with attribution. A commercial version would need a different source such as EasyPrivacy.
+The DuckDuckGo list is published under CC BY-NC-SA 4.0 (checked 22 Dec 2026). It is fine for this hackathon with attribution. A commercial version would need a different source such as EasyPrivacy.

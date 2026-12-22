@@ -25,7 +25,8 @@ The LLM extracts and quotes claims. It does **not** assign the grade. Grading an
 
 | Resource | Use | License |
 |---|---|---|
-| DuckDuckGo Tracker Radar | Maps tracker domains to companies and categories | CC BY-NC-SA 4.0 per the project repository. Used here for a non-commercial hackathon with attribution. **[confirm license on the repo before submission]** |
+| DuckDuckGo Tracker Blocklists (built from Tracker Radar) | Maps tracker domains to companies and categories | CC BY-NC-SA 4.0, checked on the repository on 22 Dec 2026. Used here for a non-commercial hackathon with attribution in `src/data/README.md`. |
+| Open Cookie Database | Used to check tracker cookie names. No data copied. | Apache 2.0 |
 | React | Popup and options UI | MIT |
 | Vite, `@crxjs/vite-plugin` | Build tooling | MIT |
 | `zod` | Schema validation | MIT |

@@ -48,11 +48,11 @@ These came out of planning. Change them if you find a better approach, and note 
 - Small modules with clear names. Match the layout in `docs/ARCHITECTURE.md` unless there is a reason not to.
 - Comments explain why, not what.
 
-## Commands (planned, verify once `package.json` exists)
+## Commands
 
 ```bash
 npm install
-npm run build:trackers   # download and trim DuckDuckGo Tracker Radar
+npm run build:trackers   # download and trim the DuckDuckGo tracker list
 npm run dev              # dev build with reload
 npm run build            # production build into dist/
 npm test                 # Vitest
@@ -75,4 +75,4 @@ Load `dist/` through `chrome://extensions` with Developer mode on. Test the prod
 
 ## Out of scope unless asked
 
-Firefox or Safari support, a backend or accounts, analytics, tracker blocking, legal-compliance judgments, peer comparison, visit history.
+Firefox or Safari support, a backend or accounts, analytics, tracker blocking, legal-compliance judgments, peer comparison, visit history beyond the on-device site list in `siteLedger.ts`.

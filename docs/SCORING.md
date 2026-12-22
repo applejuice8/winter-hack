@@ -31,6 +31,14 @@ Stretch: fingerprinting call (-10 per technique, cap -20), mixed content (-5).
 
 Advertising versus analytics comes from Tracker Radar categories (for example "Ad Motivated Tracking", "Advertising" versus "Analytics", "Session Replay").
 
+How these rules are applied in `scoring.ts`:
+
+- Domains are grouped by owner, so Google Ads and Google Analytics count as one company. A company seen doing both counts as advertising.
+- A company is not counted on a site it owns. The popup says who owns the site instead (for example, Google on YouTube).
+- Only tracking URLs count. A font or library file from the same company does not.
+- B5 counts cookies that the page's tracking companies can read: shared ones (`SameSite=None`) and those partitioned to this site.
+- B3 and B4 are not built yet.
+
 ## Policy deductions
 
 | Code | Condition | Points |

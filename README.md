@@ -44,12 +44,42 @@ AI summaries can be wrong, so the quotes are shown for checking. Policies that l
 
 ## Status
 
-In development as a one-day hackathon build. Planning documents are in [`docs/`](docs/): product requirements, architecture, scoring rules, build plan, AI disclosure, demo script and submission notes.
+In development as a one-day hackathon build.
+
+| Feature | Status |
+|---|---|
+| Tracking companies on the current page | Working |
+| Tracking cookies on the current page | Working |
+| A to F grade and toolbar badge, based on behavior only | Working |
+| Overview: how many websites already have tracking cookies on you, and which sites contacted trackers since install | Working |
+| Privacy policy summary with quotes | Not built yet |
+| Policy versus behavior mismatches | Not built yet |
+| Opt-out steps | Not built yet |
+| Permission-request detection | Not built yet |
+
+Until the policy features are built, nothing is sent to an AI provider and no API key is needed.
+
+## Install
+
+You need Node.js 22.12 or newer and Chrome 120 or newer.
+
+```bash
+npm install
+npm run build
+```
+
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Click **Load unpacked** and choose the `dist` folder.
+3. Reload any page that was already open, then click the PermissionLens icon.
+
+`npm test` runs the unit tests. `npm run build:trackers` refreshes the tracker list.
+
+Planning documents are in [`docs/`](docs/): product requirements, architecture, scoring rules, build plan, AI disclosure, demo script and submission notes.
 
 ## Credits
 
-Tracker data from [DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar). AI via OpenAI, with OpenRouter as a fallback. Full disclosure in [`docs/AI_DISCLOSURE.md`](docs/AI_DISCLOSURE.md).
+Tracker data from the [DuckDuckGo Tracker Blocklists](https://github.com/duckduckgo/tracker-blocklists), built from Tracker Radar. AI via OpenAI, with OpenRouter as a fallback. Full disclosure in [`docs/AI_DISCLOSURE.md`](docs/AI_DISCLOSURE.md).
 
 ## License
 
-MIT. See [`LICENSE`](LICENSE).
+MIT. See [`LICENSE`](LICENSE). The tracker list in `src/data/trackers.json` has its own non-commercial license. See [`src/data/README.md`](src/data/README.md).
