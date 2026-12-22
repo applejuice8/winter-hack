@@ -38,6 +38,7 @@ export const messageSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("page/permission"), kind: permissionKind, frameWasActive: z.boolean(), atMs: z.number().nonnegative() }),
   z.object({ type: z.literal("page/interacted") }),
   z.object({ type: z.literal("page/policy-link"), url: z.string().nullable() }),
+  z.object({ type: z.literal("page/resources"), hosts: z.array(z.string().max(253)).max(500) }),
   z.object({ type: z.literal("report/get"), tabId: z.number() }),
   z.object({
     type: z.literal("policy/analyze"), tabId: z.number(), site: z.string(),

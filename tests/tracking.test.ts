@@ -33,6 +33,14 @@ test("requests are grouped by company, and advertising outranks analytics", () =
   expect(o.otherDomains).toEqual(["unknown.example"]);
 });
 
+test("cached resources add missing companies without double counting", () => {
+  const o = observed();
+  tab.applyRequest(o, "static.criteo.com");
+  expect(tab.applyResourceHosts(o, ["static.criteo.com", "ad.doubleclick.net", "news.example"])).toEqual([{ company: "Google", category: "advertising" }]);
+  expect(o.companies.Criteo!.requests).toBe(1);
+  expect(o.companies.Google!.requests).toBe(1);
+});
+
 test("a permission is 'before interaction' only if neither the frame nor the page was touched", () => {
   const run = (frame: boolean, page: boolean) => {
     const state = tab.newTabState("https://a.com/", false)!;

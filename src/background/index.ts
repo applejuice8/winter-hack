@@ -1,4 +1,4 @@
-import { today } from "../shared/domain";
+import { hostOf, isCountable, today } from "../shared/domain";
 import type { Message } from "../shared/messages";
 import { messageSchema } from "../shared/schema";
 import { loadSettings } from "../shared/settings";
@@ -7,8 +7,8 @@ import { readPageCookies, scanCookies } from "./cookieScan";
 import { analyzePolicy, configuredProviders, testProvider } from "./llm";
 import { clearCache, countCache, readBundled, readCache, writeCache } from "./policyCache";
 import { scorePage } from "./scoring";
-import { clearLedger, summarizeLedger } from "./siteLedger";
-import { applyPermission, ensureTab, startObserving, updateTab, type TabState } from "./tabState";
+import { clearLedger, recordCompany, summarizeLedger } from "./siteLedger";
+import { applyPermission, applyResourceHosts, ensureTab, startObserving, updateTab, type TabState } from "./tabState";
 import { verifyAnalysis } from "./verify";
 
 // Content scripts can read storage.local by default, and it holds the API keys.
@@ -96,8 +96,16 @@ async function overview(): Promise<OverviewData> {
   return { ...ledger, cookieCompanies };
 }
 
-async function fromPage(m: Message, tabId: number): Promise<void> {
+async function fromPage(m: Message, tabId: number, pageUrl: string): Promise<void> {
   await updateTab(tabId, (state) => {
+    // The tab may have moved on since the message was sent.
+    if (hostOf(pageUrl) !== state.observed.host) return;
+    if (m.type === "page/resources") {
+      const { host, site } = state.observed;
+      for (const match of applyResourceHosts(state.observed, m.hosts)) {
+        if (isCountable(host)) void recordCompany(site, match);
+      }
+    }
     if (m.type === "page/permission") applyPermission(state, m.kind, m.frameWasActive, m.atMs);
     if (m.type === "page/interacted") state.interacted = true;
     if (m.type === "page/policy-link") state.policyUrl = m.url;
@@ -123,7 +131,7 @@ chrome.runtime.onMessage.addListener((raw, sender, reply) => {
   const m = messageSchema.safeParse(raw).data;
   if (!m || sender.id !== chrome.runtime.id) return false;
   if (m.type.startsWith("page/")) {
-    if (sender.tab?.id !== undefined) void fromPage(m, sender.tab.id);
+    if (sender.tab?.id !== undefined) void fromPage(m, sender.tab.id, sender.tab.url ?? "");
     return false;
   }
   // Only this extension's own pages may ask for reports or change anything.

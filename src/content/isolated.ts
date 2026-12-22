@@ -18,6 +18,25 @@ window.addEventListener("message", (event) => {
   post({ type: "page/permission", kind, frameWasActive, atMs });
 });
 
+// Chrome does not tell webRequest about files it already holds in memory, so a
+// reload would hide trackers. The page's own resource list includes them.
+// Only host names are passed on.
+const sentHosts = new Set<string>();
+let waiting: string[] = [];
+new PerformanceObserver((list) => {
+  for (const { name } of list.getEntries()) {
+    const host = /^(?:https?|wss?):\/\/([^/:?#]+)/i.exec(name)?.[1];
+    if (!host || host === location.hostname || sentHosts.has(host)) continue;
+    sentHosts.add(host);
+    if (waiting.push(host) === 1) {
+      setTimeout(() => {
+        post({ type: "page/resources", hosts: waiting.slice(0, 500) });
+        waiting = [];
+      }, 700);
+    }
+  }
+}).observe({ type: "resource", buffered: true });
+
 if (window === window.top) {
   const interacted = (event: Event) => {
     if (!event.isTrusted) return;

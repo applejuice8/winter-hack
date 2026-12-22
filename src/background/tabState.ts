@@ -1,5 +1,5 @@
 import { hostOf, isCountable, isLocalHost, siteOf } from "../shared/domain";
-import type { Observed, PermissionEvent, PermissionKind, PolicyState } from "../shared/types";
+import type { Observed, PermissionEvent, PermissionKind, PolicyState, TrackerMatch } from "../shared/types";
 import { recordCompany, recordVisit } from "./siteLedger";
 import { lookupOutsideTracker, lookupOwner } from "./trackers";
 
@@ -74,6 +74,12 @@ export function applyRequest(observed: Observed, requestHost: string) {
   if (rank[match.category] <= rank[seen.category]) return null;
   seen.category = match.category;
   return match;
+}
+
+/** Adds hosts from the page's resource list that webRequest did not report. */
+export function applyResourceHosts(observed: Observed, hosts: string[]): TrackerMatch[] {
+  const seen = new Set([...Object.values(observed.companies).flatMap((c) => c.domains), ...observed.otherDomains]);
+  return hosts.filter((h) => !seen.has(siteOf(h))).flatMap((h) => applyRequest(observed, h) ?? []);
 }
 
 /** Keeps the first call of each kind, so a page that polls is not counted repeatedly. */
