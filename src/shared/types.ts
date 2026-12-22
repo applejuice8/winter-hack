@@ -136,3 +136,12 @@ export type OverviewData = {
 export type ProviderName = "openai" | "openrouter";
 export type ProviderSettings = { apiKey: string; model: string };
 export type Settings = Record<ProviderName, ProviderSettings>;
+
+export type ChatTurn = { role: "user" | "assistant"; content: string };
+export type ChatReply = { ok: true; answer: string; via: string } | { ok: false; message: string };
+
+/** Prices are US dollars per 1M tokens, or null when the provider does not list one. */
+export type ModelInfo = { id: string; name: string; inputPerM: number | null; outputPerM: number | null };
+export type ModelsReply = { ok: true; models: ModelInfo[] } | { ok: false; message: string };
+/** The provider and model the Ask tab uses. The policy reading keeps using the models in the settings. */
+export type ChatChoice = { provider: ProviderName; model: string };

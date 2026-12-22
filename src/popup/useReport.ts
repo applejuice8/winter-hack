@@ -71,5 +71,5 @@ export function useReport() {
 
   // The worker still holds the old result while a retry runs.
   const shown: typeof report = retrying && report ? { ...report, policy: { status: "pending" } } : report;
-  return { report: shown, retry, reload };
+  return { report: shown, tabId, retry, reload };
 }

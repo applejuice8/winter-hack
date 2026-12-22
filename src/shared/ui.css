@@ -161,10 +161,10 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;str
 /* ---------- tabs ---------- */
 .tabbar{position:sticky;top:46px;z-index:2;padding:10px 12px 0;background:var(--bg)}
 .tabbar::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
-.tabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:3px;border-radius:12px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
-.tabs::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);border-radius:9px;background:var(--pill);box-shadow:var(--shadow);transform:translateX(calc(var(--i)*100%));transition:transform .28s var(--out)}
+.tabs{position:relative;display:grid;grid-template-columns:repeat(4,1fr);padding:3px;border-radius:12px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.tabs::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/4);border-radius:9px;background:var(--pill);box-shadow:var(--shadow);transform:translateX(calc(var(--i)*100%));transition:transform .28s var(--out)}
 /* The bar marks the open tab without relying on the pale pill. */
-.tabs::after{content:"";position:absolute;bottom:5px;left:3px;width:calc((100% - 6px)/3);height:2.5px;background:linear-gradient(var(--accent),var(--accent)) center/22px 100% no-repeat;transform:translateX(calc(var(--i)*100%));transition:transform .28s var(--out)}
+.tabs::after{content:"";position:absolute;bottom:5px;left:3px;width:calc((100% - 6px)/4);height:2.5px;background:linear-gradient(var(--accent),var(--accent)) center/22px 100% no-repeat;transform:translateX(calc(var(--i)*100%));transition:transform .28s var(--out)}
 @media (forced-colors:active){.tabs [aria-selected="true"]{outline:2px solid Highlight;outline-offset:-4px;border-radius:9px}}
 .tabs button{position:relative;min-height:38px;padding:0;background:none;border:0;font-size:14px;font-weight:600;color:var(--ink2);display:flex;gap:6px;align-items:center;justify-content:center;transition:color .15s ease-out}
 .tabs button:hover,.tabs button[aria-selected="true"]{color:var(--ink)}
@@ -379,3 +379,45 @@ h2.shine{font-size:16px}
 .status.bad{color:var(--neg)}
 
 @media (prefers-reduced-motion:reduce){*:not(.linked),*::before,*::after,::details-content{animation:none!important;transition:none!important}}
+
+/* ---------- ask ---------- */
+.pl .chat-intro p{margin-top:6px;font-size:13px;color:var(--ink2)}
+.pl .suggest{display:grid;gap:8px;margin-top:12px}
+.pl .suggest .btn{width:100%;text-align:left;justify-self:stretch}
+.pl .thread{display:grid;gap:10px}
+.pl .thread>*{animation:rise .24s var(--out) backwards;margin:0}
+.pl .bubble{max-width:92%;padding:9px 12px;border-radius:14px;box-shadow:var(--shadow);background:var(--card);overflow-wrap:anywhere;white-space:pre-wrap}
+.pl .bubble.me{justify-self:end;background:var(--accent);color:var(--accent-ink);box-shadow:none;border-bottom-right-radius:4px}
+.pl .bubble.bot{justify-self:start;border-bottom-left-radius:4px;white-space:normal}
+.pl .bubble.err{justify-self:start;background:var(--neg-bg);color:var(--neg);box-shadow:inset 0 0 0 1px var(--neg-line)}
+.pl .bubble.bot small{display:block;margin-top:6px;font-size:12px;color:var(--ink2)}
+.pl .srcs{margin-top:8px;font-size:13px}
+.pl .srcs summary{display:flex;align-items:center;gap:4px;cursor:pointer;color:var(--accent);font-weight:600;list-style:none}
+.pl .srcs summary::-webkit-details-marker{display:none}
+.pl .srcs[open] .chev{transform:rotate(90deg)}
+.pl .srcs ul{display:grid;gap:8px;margin-top:8px}
+.pl .srcs b{font-size:12px;font-weight:650}
+.pl .srcs blockquote{margin-top:2px;padding-left:8px;border-left:2px solid var(--hair2);color:var(--ink2)}
+/* Stays in view while the conversation scrolls. */
+.pl .ask{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 0 4px;background:var(--bg)}
+.pl .ask input{flex:1;min-width:0;font:inherit;font-size:14px;height:38px;padding:0 12px;border:1px solid var(--hair2);background:var(--card);color:var(--ink);border-radius:9px}
+.pl .ask input::placeholder{color:var(--ink2)}
+.pl .ask input:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent)}
+.pl .picker{padding:0}
+.pl .picker>summary{display:flex;align-items:center;gap:8px;padding:11px 14px;cursor:pointer;list-style:none;font-size:13px}
+.pl .picker>summary::-webkit-details-marker{display:none}
+.pl .picker>summary .price{margin-left:auto;color:var(--ink2);text-align:right}
+.pl .picker[open]>summary .chev{transform:rotate(90deg)}
+.pl .picker>.stack{padding:2px 14px 14px}
+.pl .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;border-radius:10px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.pl .seg button{min-height:34px;border:0;border-radius:8px;background:none;font-weight:600;color:var(--ink2)}
+.pl .seg button[aria-pressed="true"]{background:var(--pill);color:var(--ink);box-shadow:var(--shadow)}
+.pl .seg button[aria-disabled="true"]{opacity:.55;cursor:default}
+.pl .picker .field{display:grid;gap:4px}
+.pl .picker label{font-size:13px;font-weight:600}
+.pl .picker select,.pl .picker .field input{font:inherit;font-size:13px;width:100%;min-height:38px;padding:0 10px;border:1px solid var(--hair2);background:var(--card);color:var(--ink);border-radius:9px}
+.pl .picker select:disabled{color:var(--ink2)}
+.pl .check{display:flex;gap:6px;align-items:flex-start;font-size:13px;color:var(--ink2)}
+.pl .check.ok{color:var(--ok)}
+.pl .check.missing,.pl .check.unchecked{color:var(--neg)}
+.pl .check .i{margin-top:2px}

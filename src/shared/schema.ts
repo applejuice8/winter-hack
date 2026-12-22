@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { PolicyAnalysis, Settings } from "./types";
+import type { ChatChoice, PolicyAnalysis, Settings } from "./types";
 
 const claim = z.object({ value: z.enum(["yes", "no", "unclear"]), quote: z.string().nullable() });
 
@@ -32,6 +32,9 @@ export const DEFAULT_SETTINGS: Settings = {
 const provider = z.object({ apiKey: z.string(), model: z.string().min(1) });
 export const settingsSchema: z.ZodType<Settings> = z.object({ openai: provider, openrouter: provider });
 
+const providerName = z.enum(["openai", "openrouter"]);
+export const chatChoiceSchema: z.ZodType<ChatChoice> = z.object({ provider: providerName, model: z.string().min(1).max(120) });
+
 const permissionKind = z.enum(["location", "camera", "microphone", "camera and microphone", "notifications"]);
 
 export const messageSchema = z.discriminatedUnion("type", [
@@ -49,6 +52,14 @@ export const messageSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("overview/get") }),
   z.object({ type: z.literal("overview/clear") }),
   z.object({ type: z.literal("llm/test"), provider: z.enum(["openai", "openrouter"]) }),
+  z.object({
+    type: z.literal("chat/ask"),
+    choice: chatChoiceSchema.optional(),
+    question: z.string().trim().min(1).max(500),
+    history: z.array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().max(3000) })).max(8),
+    sources: z.array(z.object({ id: z.string().max(8), label: z.string().max(100), text: z.string().max(2000) })).min(1).max(12),
+  }),
+  z.object({ type: z.literal("models/list"), provider: providerName }),
   z.object({ type: z.literal("cache/count") }),
   z.object({ type: z.literal("cache/clear") }),
 ]);

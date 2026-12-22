@@ -2,9 +2,10 @@ import { hostOf, isCountable, today } from "../shared/domain";
 import type { Message } from "../shared/messages";
 import { messageSchema } from "../shared/schema";
 import { loadSettings } from "../shared/settings";
-import type { OverviewData, PolicyResult, Report } from "../shared/types";
+import type { ChatReply, OverviewData, PolicyResult, Report } from "../shared/types";
 import { readPageCookies, scanCookies } from "./cookieScan";
-import { analyzePolicy, configuredProviders, testProvider } from "./llm";
+import { listModels } from "./models";
+import { analyzePolicy, answerQuestion, configuredProviders, LlmError, testProvider } from "./llm";
 import { clearCache, countCache, readBundled, readCache, writeCache } from "./policyCache";
 import { scorePage } from "./scoring";
 import { clearLedger, recordCompany, summarizeLedger } from "./siteLedger";
@@ -105,6 +106,14 @@ async function analyze(m: Extract<Message, { type: "policy/analyze" }>): Promise
   }
 }
 
+async function ask(m: Extract<Message, { type: "chat/ask" }>): Promise<ChatReply> {
+  try {
+    return { ok: true, ...(await answerQuestion(await loadSettings(), m.question, m.history, m.sources, m.choice)) };
+  } catch (error) {
+    return { ok: false, message: error instanceof LlmError ? error.message : "The question could not be answered" };
+  }
+}
+
 async function overview(): Promise<OverviewData> {
   const [ledger, cookies] = await Promise.all([summarizeLedger(), scanCookies()]);
   return { ...ledger, ...cookies };
@@ -135,6 +144,8 @@ async function fromExtension(m: Message): Promise<unknown> {
     case "overview/get": return overview();
     case "overview/clear": await clearLedger(); return overview();
     case "llm/test": return testProvider(await loadSettings(), m.provider);
+    case "chat/ask": return ask(m);
+    case "models/list": return listModels(await loadSettings(), m.provider);
     case "cache/count": return countCache();
     case "cache/clear": return clearCache();
     default: return null;

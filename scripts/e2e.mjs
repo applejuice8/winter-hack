@@ -80,9 +80,22 @@ try {
         userRights: [{ right: "Delete your account", quote: "You can ask us to delete your account at any time." }],
         optOut: [{ step: "Leave the newsletter", quote: "To opt out of our newsletter, use the choices page.", url: "https://invented.example/" }],
       };
-      globalThis.fetch = async (url) => {
-        return url.includes("openai.com") ? new Response("", { status: 429 })
-          : new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(answer) } }] }));
+      globalThis.calls = [];
+      globalThis.fetch = async (url, init) => {
+        globalThis.calls.push(url);
+        const reply = (body, status = 200) => new Response(JSON.stringify(body), { status });
+        // Listing models is what the Ask tab uses to check a model. It must never reach a chat endpoint.
+        if (url.endsWith("/key")) return reply({ data: {} });
+        if (url.endsWith("/models")) {
+          return url.includes("openai.com") ? reply({ data: [{ id: "gpt-6-luna" }, { id: "text-embedding-3-small" }] })
+            : reply({ data: [{ id: "m2", pricing: { prompt: "0.000001", completion: "0.000002" } }] });
+        }
+        if (url.includes("openai.com")) return new Response("", { status: 429 });
+        // The Ask tab sends its passages in <sources>. Keep what was sent so the test can check it.
+        const asking = String(init?.body).includes("<sources>");
+        if (asking) globalThis.lastQuestion = String(init.body);
+        const content = asking ? "It contacts advertising companies [S1], and a made-up source [S99]." : JSON.stringify(answer);
+        return reply({ choices: [{ message: { content } }] });
       };
       return chrome.storage.local.set({ settings: { openai: { apiKey: "sk-test-fake", model: "m1" }, openrouter: { apiKey: "sk-or-test-fake", model: "m2" } } });
     });
@@ -96,6 +109,30 @@ try {
     const p = await text(popup);
     for (const s of ["Privacy facts", "OpenRouter, m2 (OpenAI: rate limited", "1 claim could not be matched", "Leave the newsletter", "Contradicted by"]) assert.ok(p.includes(s), s);
     assert.ok(!p.includes("Open\n"), "invented opt-out link must not be shown");
+  });
+
+  await step("the Ask tab answers from the report and sends no page address", async () => {
+    await click(popup, "Ask");
+    await until(popup, "Ask about this report");
+    // The settings name the model "m1", which OpenAI's list does not contain, so asking is off.
+    await until(popup, "m1 is not in OpenAI's model list");
+    // Choose OpenRouter. Its model "m2" is listed, with its price.
+    await click(popup, "OpenRouter");
+    await until(popup, "Found in OpenRouter's model list");
+    assert.ok((await text(popup)).includes("$1.00 in / $2.00 out per 1M tokens"), "price is shown");
+    await click(popup, "Why did it get this grade?");
+    await until(popup, "Based on 1 passage");
+    const t = await text(popup);
+    assert.ok(t.includes("It contacts advertising companies [S1]"), "answer is shown");
+    assert.ok(!t.includes("S99"), "a citation to a passage that was not sent is removed");
+    const sent = await worker.evaluate(() => globalThis.lastQuestion);
+    assert.ok(sent.includes("Grade F"), "the grade passage is sent");
+    assert.ok(!/localhost|permissionlens-/.test(sent), "no page address is sent");
+    // The policy reading made chat calls earlier. Only what happened once the Ask tab opened counts.
+    const calls = await worker.evaluate(() => globalThis.calls.slice(globalThis.calls.findIndex((u) => u.endsWith("/models"))));
+    assert.deepEqual(calls.slice(0, 3), ["https://api.openai.com/v1/models", "https://openrouter.ai/api/v1/models", "https://openrouter.ai/api/v1/key"], "models are listed, not tried");
+    assert.equal(calls.filter((u) => u.includes("chat/completions")).length, 1, "only the question reached a chat endpoint");
+    await click(popup, "Report");
   });
 
   await step("the overview counts sites, once each, and clears", async () => {

@@ -40,15 +40,15 @@ You need Node.js 22 or later and Chrome 120 or later.
 ```bash
 git clone https://github.com/applejuice8/winter-hack.git
 cd winter-hack
-npm install
-npm run build
+pnpm install
+pnpm build
 ```
 
-Then open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the `dist` folder. Reload any tabs that were already open.
+Then open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the **`dist/`** folder inside the project (for example `winter_hack/dist`, the one that contains `manifest.json`). Do not pick the project root or `public/`. `dist/` only exists after `pnpm build`. Reload any tabs that were already open.
 
-**Try it without an API key.** Run `npm run sample` and open <http://localhost:4173>, an invented site whose policy does not match what it does. Wikipedia, DuckDuckGo and The Star (Malaysia) also ship with a saved policy reading. For any other site, add an OpenAI or OpenRouter key in the extension's settings. Everything except the policy reading works without one.
+**Try it without an API key.** Run `pnpm sample` and open <http://localhost:4173>, an invented site whose policy does not match what it does. Wikipedia, DuckDuckGo and The Star (Malaysia) also ship with a saved policy reading. For any other site, add an OpenAI or OpenRouter key in the extension's settings. Everything except the policy reading works without one.
 
-**Tests:** `npm test` runs the unit tests. `npm run build && npm run test:e2e` checks the built extension in your installed Chrome with a throwaway profile.
+**Tests:** `pnpm test` runs the unit tests. `pnpm build && pnpm test:e2e` checks the built extension in your installed Chrome with a throwaway profile.
 
 ## Permissions
 
@@ -88,6 +88,7 @@ A working one-day hackathon build, tested in Chrome 159.
 | Policy summary, verified quotes and opt-out steps | Works for the bundled sites without a key. Live AI calls are tested with simulated replies only |
 | Policy versus behavior mismatches | Works |
 | OpenAI to OpenRouter fallback | Works in tests with simulated replies |
+| Ask tab: questions about the report, answered from the report and the policy text with the passages shown. Choose OpenAI or OpenRouter and a model, with prices, checked against the provider's model list | Works in tests with simulated replies. Needs your own key |
 | Overview of tracking across the sites you visit, and which sites already have tracking cookies on you | Works |
 
 Planning documents are in [`docs/`](docs/): product requirements, architecture, scoring rules, build plan, AI disclosure, demo script and submission notes.

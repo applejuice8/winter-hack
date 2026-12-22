@@ -4,9 +4,12 @@ import type { LoadProblem } from "../shared/types";
 import { BehaviorTab } from "./components/BehaviorTab";
 import { Hero, type Section } from "./components/Hero";
 import { Overview } from "./components/Overview";
+import { ChatTab } from "./components/ChatTab";
 import { PolicyTab } from "./components/PolicyTab";
 import { ReportTab } from "./components/ReportTab";
 import { announce, openOptions } from "./text";
+import { useChat } from "./useChat";
+import { useModel } from "./useModel";
 import { useReport } from "./useReport";
 
 /** Chrome is showing its own page, so a grade would say something about a site that never loaded. */
@@ -24,7 +27,7 @@ function NotLoaded({ host, problem }: { host: string; problem: LoadProblem }) {
 }
 
 const HEADER = 46;
-const TABS = ["report", "behavior", "policy"] as const;
+const TABS = ["report", "behavior", "policy", "ask"] as const;
 type Tab = (typeof TABS)[number];
 
 /** Marks where a jump landed. The last cards cannot reach the top, so the position alone does not show it. */
@@ -43,8 +46,10 @@ function focusHeading(root: ParentNode | null) {
 }
 
 export function App() {
-  const { report, retry, reload } = useReport();
+  const { report, tabId, retry, reload } = useReport();
   const [tab, setTab] = useState<Tab>("report");
+  const model = useModel(tab === "ask");
+  const chat = useChat(report, tabId, model.choice, model.status === "missing");
   const [overview, setOverview] = useState(false);
   /** The deduction being looked at, lit up in the ring and the score bar. */
   const [active, setActive] = useState<string | null>(null);
@@ -127,7 +132,7 @@ export function App() {
     reload();
   };
   const onKey = (e: KeyboardEvent) => {
-    const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? 2 : 0;
+    const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? TABS.length - 1 : 0;
     if (!step) return;
     e.preventDefault();
     const next = TABS[(TABS.indexOf(tab) + step) % TABS.length]!;
@@ -159,6 +164,7 @@ export function App() {
             {tab === "report" && <ReportTab report={graded} retry={tryAgain} reload={reloadPage} open={openSection} active={active} setActive={setActive} rest={rest} />}
             {tab === "behavior" && <BehaviorTab report={graded} />}
             {tab === "policy" && <PolicyTab report={graded} retry={tryAgain} reload={reloadPage} />}
+            {tab === "ask" && <ChatTab chat={chat} model={model} />}
           </div>
         </>
       ) : report?.problem ? <NotLoaded host={report.observed.host} problem={report.problem} /> : (

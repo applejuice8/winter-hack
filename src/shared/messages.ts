@@ -1,6 +1,6 @@
 import type { z } from "zod";
 import type { messageSchema } from "./schema";
-import type { OverviewData, Report } from "./types";
+import type { ChatReply, ModelsReply, OverviewData, Report } from "./types";
 
 export type Message = z.infer<typeof messageSchema>;
 
@@ -12,6 +12,8 @@ type Replies = {
   "overview/get": OverviewData;
   "overview/clear": OverviewData;
   "llm/test": { ok: boolean; message: string };
+  "chat/ask": ChatReply;
+  "models/list": ModelsReply;
   "cache/count": number;
   "cache/clear": number;
 };

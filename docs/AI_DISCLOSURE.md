@@ -17,8 +17,10 @@ The author chose the product concept, scope, stack and provider setup, and is re
 |---|---|---|
 | OpenAI API (default model `gpt-6-luna`) | Extracts structured claims from a privacy policy | Text of one privacy policy page and the links on it, only when the user opens the popup on that site |
 | OpenRouter API (fallback, default model `openai/gpt-6-luna`) | Same, used if OpenAI is rate limited, down or unconfigured | Same |
+| OpenAI, then OpenRouter (same models and fallback) | Answers questions in the popup's Ask tab | Your question, up to 6 earlier turns, and up to 9 short passages chosen on your device: the grade summary, deductions, tracking company names and counts, the policy's readings and quotes, and pieces of the policy text. Sent only when you ask. Never the page address. |
+| OpenAI and OpenRouter model lists | Fills the Ask tab's model picker and checks that a model exists. No tokens are used. | Only your API key, as a request header, when the Ask tab opens. No page data. |
 
-Not sent to any service: browsing history, page content other than the policy, cookies, or any user identifier. The user supplies their own API keys, which are stored in `chrome.storage.local` on their device.
+Not sent to any service: browsing history, page addresses, page content other than the policy, cookie values, or any user identifier. The user supplies their own API keys, which are stored in `chrome.storage.local` on their device.
 
 The LLM extracts and quotes claims. It does **not** assign the grade. Grading and mismatch detection are deterministic code in `src/background/scoring.ts` and `src/background/mismatch.ts`.
 
@@ -30,6 +32,7 @@ Policy readings for Wikipedia, DuckDuckGo, The Star (Malaysia) and the sample si
 |---|---|---|
 | DuckDuckGo Tracker Radar and extension blocklist | Maps tracker domains to companies and categories | CC BY-NC-SA 4.0, checked in the repository's `LICENSE` on 22 December 2026. Used for a non-commercial hackathon with attribution. The derived `trackers.json` keeps this license. |
 | Open Cookie Database | Used to check the tracker cookie names in `src/data/cookieNames.ts`. No data copied. | Apache 2.0 |
+| OpenAI pricing page | Prices in `src/data/openaiPrices.ts`, copied by hand on 22 December 2026. They can go stale. OpenRouter prices are read live from its API. | Public facts, no code copied |
 | React | Popup and options UI | MIT |
 | Vite, `@vitejs/plugin-react` | Build tooling | MIT |
 | `zod` | Schema validation | MIT |
@@ -44,6 +47,7 @@ Policy readings for Wikipedia, DuckDuckGo, The Star (Malaysia) and the sample si
 
 - The product concept: comparing a policy's claims with observed browser behavior.
 - The mismatch rules and scoring model (`docs/SCORING.md`).
+- The Ask tab retrieval (`src/shared/rag.ts`): keyword scoring on the device, and citation checking that removes ids of passages that were not sent.
 - The quote-verification step that discards unverifiable LLM claims.
 - The request observation, permission-detection and UI code. **[confirm per the AI tools table above]**
 
@@ -51,4 +55,5 @@ Policy readings for Wikipedia, DuckDuckGo, The Star (Malaysia) and the sample si
 
 - Summaries can be wrong or incomplete. Every claim shows a quote so the user can verify it.
 - A claim whose quote is not found in the policy text is discarded and counted.
+- Answers in the Ask tab can be wrong. They show the passages they cite, and the model is told to use only those. It cannot change the grade.
 - The grade is a heuristic, not legal advice.
