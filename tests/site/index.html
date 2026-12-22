@@ -1,0 +1,15 @@
+<!doctype html>
+<title>The Daily Sample (test page)</title>
+<body style="font:16px/1.5 system-ui;max-width:60ch;margin:40px auto">
+<h1>The Daily Sample</h1>
+<p>An invented site for testing PermissionLens. It contacts real tracker domains with empty requests, and its policy says that it does not.</p>
+<button id="ask">Turn on alerts</button>
+<img src="https://ad.doubleclick.net/x.gif" width="1" height="1" alt="">
+<img src="https://static.criteo.com/x.gif" width="1" height="1" alt="">
+<img src="https://static.hotjar.com/x.gif" width="1" height="1" alt="">
+<img src="https://fonts.gstatic.com/x.gif" width="1" height="1" alt="">
+<script>
+  navigator.geolocation.getCurrentPosition(() => {}, () => {});
+  document.getElementById("ask").onclick = () => Notification.requestPermission();
+</script>
+<footer><a href="/legal/privacy.html">Privacy Policy</a></footer>
