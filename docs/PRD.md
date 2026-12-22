@@ -35,7 +35,7 @@ PermissionLens is a Chrome extension that gives a plain-language privacy report 
 - Blocking trackers (Privacy Badger and uBlock already do this).
 - Legal compliance judgments (GDPR, CCPA). The grade is a heuristic, not legal advice.
 - Firefox or Safari support.
-- Accounts, a backend, or analytics.
+- Accounts, analytics, or a backend beyond the small server that holds the shared AI key.
 
 ## 5. Features
 

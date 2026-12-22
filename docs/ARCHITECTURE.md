@@ -109,6 +109,10 @@ OpenAI (gpt-6-luna)
 
 A 401 from OpenAI is shown to the user as "OpenAI key rejected" and also triggers the fallback if an OpenRouter key exists. Models are editable in the options page. The default was `gpt-4o-mini` until we found that OpenAI shuts it down on 14 January 2027.
 
+## Shared key server
+
+`server/handler.ts` runs on Vercel and holds the shared key, so it is never in the extension. The worker uses it (`src/background/hosted.ts`) only when the user has no key and `HOSTED_URL` is set. It reuses `llm.ts`, so prompts, fallback and validation are the same. Quotes are still verified in the extension. Setup: `SHARED_KEY.md`.
+
 ## Manifest permissions
 
 | Permission | Reason |

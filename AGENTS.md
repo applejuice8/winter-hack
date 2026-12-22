@@ -77,4 +77,4 @@ Load `dist/` through `chrome://extensions` with Developer mode on. Test the prod
 
 ## Out of scope unless asked
 
-Firefox or Safari support, a backend or accounts, analytics, tracker blocking, legal-compliance judgments, peer comparison.
+Firefox or Safari support, accounts, a backend beyond the shared-key server in `server/`, analytics, tracker blocking, legal-compliance judgments, peer comparison.
