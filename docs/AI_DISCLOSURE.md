@@ -7,6 +7,7 @@ The hackathon rules ask for transparency about AI tools, third-party APIs and pr
 | Tool | Used for |
 |---|---|
 | Kiro (AI coding assistant) | Planning and the documents in `docs/`. Code scaffolding and implementation as the project progresses. **[confirm: update this row to match what was actually generated versus written by hand]** |
+| Claude Code (AI coding assistant) | Reviewed the plan, helped draft `docs/DESIGN_AND_TASKS.md`, and wrote the first working version: the code and unit tests in `src/`, `scripts/` and the build config, plus matching edits to these docs. The popup design comes from `design/demo.html`. **[confirm]** |
 
 The author chose the product concept, scope, stack and provider setup, and is responsible for reviewing and testing the result. **[confirm]**
 
