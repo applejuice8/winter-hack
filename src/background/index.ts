@@ -1,9 +1,11 @@
 import { hostOf, isCountable, today } from "../shared/domain";
+import { HOSTED_URL } from "../shared/hosted";
 import type { Message } from "../shared/messages";
 import { messageSchema } from "../shared/schema";
 import { loadSettings } from "../shared/settings";
 import type { ChatReply, OverviewData, PolicyResult, Report } from "../shared/types";
 import { readPageCookies, scanCookies } from "./cookieScan";
+import { analyzeHosted, askHosted } from "./hosted";
 import { listModels } from "./models";
 import { analyzePolicy, answerQuestion, configuredProviders, LlmError, testProvider } from "./llm";
 import { clearCache, countCache, readBundled, readCache, writeCache } from "./policyCache";
@@ -85,19 +87,20 @@ async function analyze(m: Extract<Message, { type: "policy/analyze" }>): Promise
     return setPolicy(m.tabId, m.site, { status: "ready", result });
   };
   const settings = await loadSettings();
-  const hasKey = configuredProviders(settings).length > 0;
+  const ownKey = configuredProviders(settings).length > 0;
+  const canAnalyze = ownKey || Boolean(HOSTED_URL);
 
   const bundled = readBundled(m.site);
   if (bundled) {
     const { analysis, dropped } = verifyAnalysis(bundled.analysis, m.text, m.links);
-    // If the policy has changed since, prefer a fresh reading. Without a key, tolerate small changes only.
-    if (dropped === 0 || (!hasKey && dropped <= 2)) {
+    // If the policy has changed since, prefer a fresh reading. Without any AI, tolerate small changes only.
+    if (dropped === 0 || (!canAnalyze && dropped <= 2)) {
       return done({ url: m.url, via: bundled.via, analyzedAt: bundled.analyzedAt, dropped, analysis });
     }
   }
-  if (!hasKey) return setPolicy(m.tabId, m.site, { status: "no-key", url: m.url });
+  if (!canAnalyze) return setPolicy(m.tabId, m.site, { status: "no-key", url: m.url });
   try {
-    const { analysis: raw, via } = await analyzePolicy(settings, m.text, m.links);
+    const { analysis: raw, via } = await (ownKey ? analyzePolicy(settings, m.text, m.links) : analyzeHosted(m.text, m.links));
     const { analysis, dropped } = verifyAnalysis(raw, m.text, m.links);
     return done({ url: m.url, via, analyzedAt: today(), dropped, analysis });
   } catch (error) {
@@ -108,7 +111,9 @@ async function analyze(m: Extract<Message, { type: "policy/analyze" }>): Promise
 
 async function ask(m: Extract<Message, { type: "chat/ask" }>): Promise<ChatReply> {
   try {
-    return { ok: true, ...(await answerQuestion(await loadSettings(), m.question, m.history, m.sources, m.choice)) };
+    const settings = await loadSettings();
+    const hosted = HOSTED_URL && !configuredProviders(settings).length;
+    return { ok: true, ...(await (hosted ? askHosted(m.question, m.history, m.sources) : answerQuestion(settings, m.question, m.history, m.sources, m.choice))) };
   } catch (error) {
     return { ok: false, message: error instanceof LlmError ? error.message : "The question could not be answered" };
   }

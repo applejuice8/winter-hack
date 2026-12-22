@@ -11,8 +11,11 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "build:trackers": "node scripts/build-tracker-db.mjs",
+    "build:server": "node scripts/build-server.mjs",
+    "server": "node scripts/build-server.mjs && node scripts/serve-ai.mjs",
     "sample": "node scripts/sample-site.mjs",
-    "test:e2e": "node scripts/e2e.mjs"
+    "test:e2e": "node scripts/e2e.mjs",
+    "test:hosted": "node scripts/e2e-hosted.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -22,6 +25,7 @@
   },
   "devDependencies": {
     "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",

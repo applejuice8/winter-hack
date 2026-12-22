@@ -37,6 +37,13 @@ export const chatChoiceSchema: z.ZodType<ChatChoice> = z.object({ provider: prov
 
 const permissionKind = z.enum(["location", "camera", "microphone", "camera and microphone", "notifications"]);
 
+/** What one Ask tab question consists of. The shared server checks the same limits. */
+export const chatPartsSchema = z.object({
+  question: z.string().trim().min(1).max(500),
+  history: z.array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().max(3000) })).max(8),
+  sources: z.array(z.object({ id: z.string().max(8), label: z.string().max(100), text: z.string().max(2000) })).min(1).max(12),
+});
+
 export const messageSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("page/permission"), kind: permissionKind, frameWasActive: z.boolean(), atMs: z.number().nonnegative() }),
   z.object({ type: z.literal("page/interacted") }),
@@ -55,9 +62,7 @@ export const messageSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("chat/ask"),
     choice: chatChoiceSchema.optional(),
-    question: z.string().trim().min(1).max(500),
-    history: z.array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().max(3000) })).max(8),
-    sources: z.array(z.object({ id: z.string().max(8), label: z.string().max(100), text: z.string().max(2000) })).min(1).max(12),
+    ...chatPartsSchema.shape,
   }),
   z.object({ type: z.literal("models/list"), provider: providerName }),
   z.object({ type: z.literal("cache/count") }),

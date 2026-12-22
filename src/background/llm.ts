@@ -16,7 +16,7 @@ Rules:
 - Every quote must be copied word for word from the text: one continuous passage, at most 40 words, no ellipses, no edits.
 - Use "unclear" with a null quote when the policy is silent, ambiguous or contradicts itself.
 - sharesWithThirdParties: "no" only if the policy denies sharing personal data with third parties and does not describe sharing with advertisers, partners or analytics companies anywhere else. Any such description means "yes".
-- sellsData: "yes" only if the policy says it sells personal data, or says its sharing counts as a sale under a law. "no" only if it denies selling.
+- sellsData: "yes" only if the policy says that it sells personal data, or that its own sharing counts as a sale under a law. The quote must say so by itself. A definition of "sale", a right or control to opt out of sale, selling ad space, and selling the business are not enough: use "unclear". "no" only if it denies selling, not only for some people such as children.
 - usesAdvertisingTracking: "no" only if it denies advertising or cross-site tracking.
 - collectsLocation: "yes" if any location data is collected, including approximate location from an IP address.
 - summary: at most 5 short sentences in plain language for someone with no legal background.

@@ -20,7 +20,7 @@ The author chose the product concept, scope, stack and provider setup, and is re
 | OpenAI, then OpenRouter (same models and fallback) | Answers questions in the popup's Ask tab | Your question, up to 6 earlier turns, and up to 9 short passages chosen on your device: the grade summary, deductions, tracking company names and counts, the policy's readings and quotes, and pieces of the policy text. Sent only when you ask. Never the page address. |
 | OpenAI and OpenRouter model lists | Fills the Ask tab's model picker and checks that a model exists. No tokens are used. | Only your API key, as a request header, when the Ask tab opens. No page data. |
 
-Not sent to any service: browsing history, page addresses, page content other than the policy, cookie values, or any user identifier. The user supplies their own API keys, which are stored in `chrome.storage.local` on their device.
+Not sent to any service: browsing history, page addresses, page content other than the policy, cookie values, or any user identifier. Users can supply their own API keys, which are stored in `chrome.storage.local` on their device. If the shared key is set up (`docs/SHARED_KEY.md`), requests from users without a key pass through the team's server on Vercel, which does not log or store them. Vercel sees the caller's IP address.
 
 The LLM extracts and quotes claims. It does **not** assign the grade. Grading and mismatch detection are deterministic code in `src/background/scoring.ts` and `src/background/mismatch.ts`.
 

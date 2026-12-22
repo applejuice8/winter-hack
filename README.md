@@ -48,7 +48,7 @@ Then open `chrome://extensions`, turn on **Developer mode**, click **Load unpack
 
 **Try it without an API key.** Run `pnpm sample` and open <http://localhost:4173>, an invented site whose policy does not match what it does. Wikipedia, DuckDuckGo and The Star (Malaysia) also ship with a saved policy reading. For any other site, add an OpenAI or OpenRouter key in the extension's settings. Everything except the policy reading works without one.
 
-**Tests:** `pnpm test` runs the unit tests. `pnpm build && pnpm test:e2e` checks the built extension in your installed Chrome with a throwaway profile.
+**Tests:** `pnpm test` runs the unit tests. `pnpm test:e2e` checks the extension in your installed Chrome with a throwaway profile. `pnpm build:server && pnpm test:hosted` does the same for the shared-key server.
 
 ## Permissions
 
@@ -70,7 +70,7 @@ Then open `chrome://extensions`, turn on **Developer mode**, click **Load unpack
 - **It checks promises against behavior.** Comparing the policy with what the site does is the core idea, and the part existing tools don't do.
 - **The AI doesn't decide the grade.** AI only reads the policy and extracts claims. The grade and the mismatch flags come from fixed, visible rules.
 - **Claims are verified.** If the AI quotes something that isn't in the policy, that claim is discarded.
-- **Private by design.** Behavior analysis happens in your browser. The AI provider gets the text of one privacy policy and the links on that page. If you use the Ask tab, it also gets your question, recent chat, and short parts of the report and policy. Both use your own API key. Your browsing history is never sent anywhere.
+- **Private by design.** Behavior analysis happens in your browser. The AI provider gets the text of one privacy policy and the links on that page. If you use the Ask tab, it also gets your question, recent chat, and short parts of the report and policy. You can use your own API key, or the team can host a shared one on a small server that passes requests on without storing them ([setup](docs/SHARED_KEY.md)). Your browsing history is never sent anywhere.
 
 ## Limitations
 

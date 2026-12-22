@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { HOSTED_URL } from "../../shared/hosted";
 import { Icon } from "../../shared/Icon";
 import { openOptions } from "../text";
 import type { useChat } from "../useChat";
@@ -29,7 +30,8 @@ export function ChatTab({ chat, model }: { chat: ReturnType<typeof useChat>; mod
     setDraft("");
   };
 
-  if (model.hasKey === false) {
+  const hosted = model.hasKey === false && Boolean(HOSTED_URL);
+  if (model.hasKey === false && !hosted) {
     return (
       <div className="card info">
         <Icon name="key" />
@@ -43,11 +45,11 @@ export function ChatTab({ chat, model }: { chat: ReturnType<typeof useChat>; mod
 
   return (
     <>
-      <ModelPicker model={model} />
+      {!hosted && <ModelPicker model={model} />}
       {turns.length === 0 && (
         <section className="card chat-intro">
           <h2>Ask about this report</h2>
-          <p>Answers come from what this page did and from its privacy policy, with the passages they rest on. Your AI provider gets your question, the recent conversation and those passages. It does not get the page address.</p>
+          <p>Answers come from what this page did and from its privacy policy, with the passages they rest on. {hosted ? "The PermissionLens server passes your question, the recent conversation and those passages to an AI provider." : "Your AI provider gets your question, the recent conversation and those passages."} The page address is not sent.</p>
           <ul className="suggest">
             {SUGGESTIONS.map((q) => <li key={q}><button className="btn sec" aria-disabled={busy || blocked} onClick={() => void ask(q)}>{q}</button></li>)}
           </ul>

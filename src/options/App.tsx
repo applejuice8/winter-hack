@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Confirm } from "../shared/Confirm";
+import { HOSTED_URL } from "../shared/hosted";
 import { Icon } from "../shared/Icon";
 import { send } from "../shared/messages";
 import { DEFAULT_SETTINGS } from "../shared/schema";
@@ -93,13 +94,13 @@ export function App() {
       <header className="hero"><div className="wrap">
         <p className="brand"><Icon name="lens" />PermissionLens</p>
         <h1>Settings</h1>
-        <p className="lead">PermissionLens already checks trackers, cookies and permissions. Add an AI key if you also want it to read privacy policies and compare them with what each site does.</p>
+        <p className="lead">PermissionLens already checks trackers, cookies and permissions. {HOSTED_URL ? "It also reads privacy policies and answers questions through a shared AI service, so you do not need a key." : "Add an AI key if you also want it to read privacy policies and compare them with what each site does."}</p>
       </div></header>
       <main className="wrap">
       <ul className="card points">
-        <li><Icon name="check" /><span><b>Optional.</b> Every other check works without a key.</span></li>
+        <li><Icon name="check" /><span><b>Optional.</b> {HOSTED_URL ? "Everything works without a key. Add one to use your own account instead of the shared service." : "Every other check works without a key."}</span></li>
         <li><Icon name="key" /><span><b>Your own account.</b> A key is like a password for an AI account. It is stored on this device only, and the AI company bills you for what it reads. One key is enough.</span></li>
-        <li><Icon name="lock" /><span><b>What is sent.</b> When you open the popup on a site, the policy’s text and links. When you use the Ask tab, your question, recent chat, and parts of the report and policy. The AI company can tell whose policy it is, but never gets your browsing history.</span></li>
+        <li><Icon name="lock" /><span><b>What is sent.</b> When you open the popup on a site, the policy’s text and links. When you use the Ask tab, your question, recent chat, and parts of the report and policy.{HOSTED_URL && " Without your own key, this goes through the PermissionLens server, which does not store it."} The AI company can tell whose policy it is, but never gets your browsing history.</span></li>
       </ul>
       <Provider order={1} name="openai" title="OpenAI" placeholder="sk-…" settings={settings} save={save}
         hint="Used first." keysUrl="https://platform.openai.com/api-keys" />

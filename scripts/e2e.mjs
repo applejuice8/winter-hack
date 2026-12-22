@@ -1,13 +1,17 @@
-// Loads dist/ into real Chrome and checks it against invented local sites.
+// Builds the extension without the shared server, loads it into real Chrome and checks it against invented local sites.
 // The AI call is replaced with a canned answer, so no key or network is needed.
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { rm } from "node:fs/promises";
 import { launch } from "./chrome.mjs";
 import { serveSample } from "./sample-site.mjs";
 
 const { server, port } = await serveSample(0);
 const at = (host, path = "/") => `http://${host}:${port}${path}`;
 
-const app = await launch({ args: [`--host-resolver-rules=MAP *.permissionlens-a.com 127.0.0.1, MAP *.permissionlens-b.com 127.0.0.1, MAP *.permissionlens-c.com 127.0.0.1`] });
+const dir = "dist-e2e-test";
+execFileSync("node", ["scripts/build.mjs"], { env: { ...process.env, OUT_DIR: dir, VITE_HOSTED_AI_URL: "" }, stdio: "ignore" });
+const app = await launch({ dir, args: [`--host-resolver-rules=MAP *.permissionlens-a.com 127.0.0.1, MAP *.permissionlens-b.com 127.0.0.1, MAP *.permissionlens-c.com 127.0.0.1`] });
 const { browser, worker, tabIdOf, openPopup, id } = app;
 const text = (page) => page.evaluate(() => document.body.innerText);
 const until = async (page, needle) => {
@@ -184,5 +188,6 @@ try {
   process.exitCode = 1;
 } finally {
   await app.close();
+  await rm(dir, { recursive: true, force: true });
   server.close();
 }

@@ -32,7 +32,7 @@ We did not find a well-known site with a clear mismatch in a short survey, so do
 | 1:00 to 1:40 | Policy summary appears. Expand a claim to show the quote. Show the mismatch flag with the policy sentence beside the tracker list | "It then reads the privacy policy and summarizes it in plain language. Every claim carries a quote from the policy. And on our sample site, the policy says it doesn't share data with third parties, while three tracking companies loaded on the page." |
 | 1:40 to 2:00 | Open a site that asks for location on load; show the "before any interaction" flag | "It also catches permission requests. Our sample site asked for your location before you clicked anything." |
 | 2:00 to 2:15 | Privacy-friendly site, green grade, then the overview | "A site that keeps its promises gets a good grade, so the tool isn't just alarmist." |
-| 2:15 to 2:30 | Options page, then the README architecture diagram | "Analysis runs on your device. The AI provider gets only the policy, and what you ask about it or the report, using your own key, with OpenRouter as a fallback. The grade itself comes from transparent rules, not from the AI." |
+| 2:15 to 2:30 | Options page, then the README architecture diagram | "Analysis runs on your device. The AI provider gets only the policy, and what you ask about it or the report. The grade itself comes from transparent rules, not from the AI." |
 
 ## Optional fallback beat (15 seconds)
 

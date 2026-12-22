@@ -9,3 +9,7 @@ dist/
 .impeccable/review/
 .impeccable/questions/
 .impeccable/mocks/
+
+# Vercel project link and server build
+.vercel/
+dist-*-test/
