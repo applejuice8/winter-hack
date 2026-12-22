@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PermissionLens: static demo mockup</title>
+<style>
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/archivo-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/archivo-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.45;color:#1b2320;background:#dfe4e1;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- mockup shell (not part of the product) ---------- */
+.shell{display:grid;grid-template-columns:268px minmax(0,1fr);gap:24px;max-width:1440px;margin:0 auto;padding:24px}
+.ctl{align-self:start;position:sticky;top:24px;background:#f4f6f4;border:1px solid #c3cbc6;border-radius:8px;padding:16px}
+.ctl h1{font-size:16px;margin:0 0 4px}
+.ctl p{margin:0 0 14px;font-size:12.5px;color:#4a5651}
+.ctl fieldset{border:0;margin:0 0 14px;padding:0}
+.ctl legend{font-weight:600;font-size:13px;padding:0;margin-bottom:6px}
+.ctl label{display:flex;gap:8px;align-items:center;padding:5px 6px;border-radius:5px;font-size:13px;cursor:pointer}
+.ctl label:hover{background:#e6ebe7}
+.ctl input{accent-color:#0b6b5c;margin:0}
+.ctl label:has(input:checked){background:#dbe8e2;font-weight:600}
+.ctl input:focus-visible{outline:2px solid #0b6b5c;outline-offset:2px}
+.ctl .note{font-size:12px;color:#4a5651;border-top:1px solid #c3cbc6;padding-top:12px;margin:0}
+
+.stage{min-width:0}
+.browser{position:relative;height:700px;background:#fff;border-radius:10px;overflow:hidden;border:1px solid #b5beb8;box-shadow:0 18px 40px -24px rgba(16,32,26,.45)}
+.tabstrip{height:38px;background:#cfd5d1;display:flex;align-items:flex-end;padding:0 10px;gap:4px}
+.tab{height:30px;min-width:200px;max-width:240px;background:#f2f4f2;border-radius:8px 8px 0 0;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fav{width:14px;height:14px;border-radius:3px;background:#46524d;color:#fff;font-size:9px;font-weight:700;display:grid;place-items:center;flex:none}
+.urlbar{height:44px;background:#f2f4f2;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid #d7ddd9}
+.urlbar .nav{color:#5b6762;display:flex;gap:12px}
+.omni{flex:1;height:30px;border-radius:15px;background:#e4e8e5;display:flex;align-items:center;gap:8px;padding:0 14px;font-size:13px;color:#3a4540}
+.ext{display:flex;gap:8px;align-items:center}
+.extbtn{position:relative;width:32px;height:32px;border:0;background:transparent;border-radius:6px;display:grid;place-items:center;color:#2b3631;cursor:pointer}
+.extbtn:hover{background:#dde2de}
+.extbtn:focus-visible{outline:2px solid #0b6b5c}
+.extbtn svg.i{width:20px;height:20px}
+.badge{position:absolute;right:0;bottom:1px;min-width:15px;height:15px;padding:0 3px;border-radius:3px;font-size:11px;line-height:15px;font-weight:700;text-align:center;color:var(--on-grade);background:var(--gc)}
+.badge.beh{outline:1.5px dashed #fff;outline-offset:-3px}
+
+.backdrop{height:calc(100% - 82px);overflow:hidden;background:#fff;color:#2b3631;padding:0 0 0 0}
+.mast{padding:18px 40px 10px;border-bottom:2px solid #1b2320;display:flex;justify-content:space-between;align-items:baseline}
+.mast b{font-size:28px;letter-spacing:-.02em}
+.mast span{font-size:13px;color:#6a7570}
+.bnav{padding:8px 40px;border-bottom:1px solid #d7ddd9;display:flex;gap:22px;font-size:13px;color:#4a5651}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;padding:26px 40px}
+.cols h2{font-size:36px;line-height:1.08;margin:0 0 12px;letter-spacing:-.02em;max-width:18ch}
+.cols .dek{font-size:17px;color:#46524d;margin:0 0 16px;max-width:52ch}
+.cols p{color:#59645f;max-width:62ch}
+.adslot{height:250px;border:1px dashed #b5beb8;display:grid;place-items:center;color:#8a9490;font-size:12px}
+.backdrop::after{content:"";position:absolute;inset:82px 0 0 0;background:rgba(20,30,26,.10);pointer-events:none}
+
+/* ---------- PRODUCT: PermissionLens popup + options ---------- */
+.pl{
+  --paper:#f4f6f2; --raise:#fbfcfa; --ink:#111a16; --ink2:#43504a; --hair:#cdd5cf; --hair2:#9aa6a0;
+  --band:#0f2a24; --band-ink:#eaf2ec; --accent:#0b6b5c; --accent-ink:#ffffff;
+  --neg:#a8231b; --neg-bg:#fbeceb; --neg-line:#e6b3af;
+  --warn:#8a5200; --warn-bg:#fbf1dc; --warn-line:#e4c786;
+  --ok:#1a6d42; --ok-bg:#e5f3ea;
+  --g-A:#1b7f4b; --g-B:#4f7f17; --g-C:#9a6200; --g-D:#b94a08; --g-F:#b3261e; --on-grade:#fff;
+}
+.pl[data-theme="dark"]{
+  --paper:#0e1512; --raise:#141d19; --ink:#e7efe9; --ink2:#a6b5ad; --hair:#27352f; --hair2:#4a5b53;
+  --band:#15382f; --band-ink:#eaf2ec; --accent:#4cc3a8; --accent-ink:#06130f;
+  --neg:#ff9a8f; --neg-bg:#2a1816; --neg-line:#6b3a35;
+  --warn:#f0be63; --warn-bg:#271f10; --warn-line:#6b5420;
+  --ok:#6fd49c; --ok-bg:#12281d;
+  --g-A:#46c885; --g-B:#9bcf4a; --g-C:#e8b23a; --g-D:#f28c46; --g-F:#ff7f70; --on-grade:#0b1210;
+}
+.ext.pl{background:transparent}
+.pl{font-family:"Archivo",system-ui,sans-serif;font-size:14px;line-height:1.45;color:var(--ink);background:var(--paper)}
+.pl h1,.pl h2,.pl h3,.pl p,.pl ul,.pl dl,.pl dd{margin:0;padding:0}
+.pl ul{list-style:none}
+.pl :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.pl ::selection{background:var(--accent);color:var(--accent-ink)}
+.pl button{cursor:pointer}
+.pl .link{background:none;border:0;padding:0;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.pl .link:hover{text-decoration-thickness:2px}
+
+.popup{position:absolute;top:84px;right:14px;width:400px;max-height:600px;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;border:1px solid var(--hair2);box-shadow:0 2px 4px rgba(10,20,16,.18),0 22px 44px -10px rgba(10,20,16,.45);z-index:5}
+.band{background:var(--band);color:var(--band-ink);height:44px;padding:0 8px 0 14px;display:flex;align-items:center;gap:8px;flex:none}
+.band h1{font-size:15px;font-weight:700;letter-spacing:.005em}
+.band .sp{flex:1}
+.iconbtn{width:32px;height:32px;display:grid;place-items:center;background:transparent;border:0;border-radius:6px;color:inherit}
+.iconbtn:hover{background:rgba(255,255,255,.12)}
+.band .iconbtn:focus-visible{outline-color:#fff}
+
+.gradeblock{padding:12px 14px 10px;flex:none;border-bottom:1px solid var(--hair);background:var(--paper)}
+.gtop{display:grid;grid-template-columns:68px minmax(0,1fr);gap:14px;align-items:start}
+.tile{width:68px;height:68px;border-radius:6px;background:var(--gc);color:var(--on-grade);display:grid;place-items:center;font-size:48px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.site{display:flex;align-items:center;gap:6px;color:var(--ink2);font-size:12.5px;min-width:0}
+.site b{font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scoreline{display:flex;align-items:baseline;gap:8px;margin-top:2px;flex-wrap:wrap}
+.score{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.score small{font-size:13px;font-weight:500;color:var(--ink2)}
+.gword{font-size:13px;font-weight:600;color:var(--ink)}
+.verdict{margin-top:4px;font-size:13.5px;line-height:1.4}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border:1px solid var(--hair2);border-radius:999px;padding:1px 9px;color:var(--ink2);background:var(--raise)}
+.spin{width:11px;height:11px;border:2px solid var(--hair2);border-top-color:var(--accent);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:10px}
+.scale span{height:20px;border-radius:3px;display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--ink2);border:1px solid var(--hair);background:transparent}
+.scale span.on{background:var(--gc);color:var(--on-grade);border-color:var(--gc);font-weight:700}
+
+.tabs{display:flex;gap:2px;padding:0 8px;border-bottom:1px solid var(--hair);flex:none;background:var(--paper)}
+.tabs button{background:none;border:0;padding:10px 8px 9px;font-size:13.5px;font-weight:500;color:var(--ink2);border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;gap:6px;align-items:center}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--accent)}
+.tabs .n{font-size:12px;font-weight:600;background:var(--hair);color:var(--ink);border-radius:999px;padding:0 7px;min-width:20px;text-align:center}
+.panel{padding:12px 14px;overflow:auto;min-height:0;flex:1;background:var(--paper);scrollbar-color:var(--hair2) transparent;scrollbar-width:thin}
+.panel>*+*{margin-top:14px}
+.panel h2{font-size:14px;font-weight:700;margin-bottom:6px}
+.pfoot{flex:none;border-top:1px solid var(--hair);padding:7px 14px;font-size:12px;color:var(--ink2);display:flex;justify-content:space-between;gap:10px;background:var(--paper)}
+
+/* mismatch flag */
+.flag{border:1px solid var(--neg-line);background:var(--neg-bg);border-radius:6px;padding:10px 12px}
+.flag.med{border-color:var(--warn-line);background:var(--warn-bg)}
+.flag header{display:flex;gap:8px;align-items:flex-start;color:var(--neg)}
+.flag.med header{color:var(--warn)}
+.flag h3{font-size:14px;font-weight:700;line-height:1.3;color:var(--ink);flex:1}
+.flag .sev{font-size:12px;font-weight:700;white-space:nowrap;color:var(--neg);margin-top:1px}
+.flag.med .sev{color:var(--warn)}
+.flag dl{margin-top:9px;display:grid;gap:8px}
+.flag dl>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px}
+.flag dt{font-size:12.5px;font-weight:600;color:var(--ink2)}
+.flag dd{font-size:13.5px}
+.q{font-style:italic}
+.ver{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--ok);margin-left:2px;white-space:nowrap}
+.ver svg.i{width:13px;height:13px}
+.agree{display:flex;gap:10px;border:1px solid var(--ok);background:var(--ok-bg);border-radius:6px;padding:11px 12px;color:var(--ok)}
+.agree p{color:var(--ink);font-size:13.5px}
+.agree b{display:block;font-size:14px}
+.pending{border:1px dashed var(--hair2);border-radius:6px;padding:11px 12px;font-size:13.5px;display:grid;gap:8px}
+.pending .ln{height:9px;border-radius:4px;background:linear-gradient(90deg,var(--hair),var(--raise),var(--hair));background-size:200% 100%;animation:sh 1.4s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.nokey{border:1px solid var(--hair2);background:var(--raise);border-radius:6px;padding:12px;display:grid;gap:8px;font-size:13.5px}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:5px;padding:7px 12px;font-weight:600;font-size:13.5px;justify-self:start}
+.btn:hover{filter:brightness(1.08)}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--hair2)}
+
+/* itemized ledger: the signature move */
+.ledger{border-top:2px solid var(--ink)}
+.ledger .row,.ledger summary{display:flex;align-items:baseline;gap:6px;padding:5px 0;font-size:13.5px;list-style:none}
+.ledger summary{cursor:pointer;border-bottom:1px solid var(--hair)}
+.ledger summary::-webkit-details-marker{display:none}
+.ledger summary:hover .lbl{text-decoration:underline;text-underline-offset:2px}
+.ledger .chev{width:12px;height:12px;align-self:center;color:var(--ink2);transition:transform .15s ease-out}
+.ledger details[open] .chev{transform:rotate(90deg)}
+.ledger .row{border-bottom:1px solid var(--hair)}
+.dots{flex:1;border-bottom:2px dotted var(--hair2);transform:translateY(-3px);min-width:12px}
+.pts{font-weight:700;min-width:34px;text-align:right}
+.pts.neg{color:var(--neg)}
+.ev{padding:2px 0 10px 18px;font-size:13px;color:var(--ink2);border-bottom:1px solid var(--hair)}
+.ev p+p{margin-top:4px}
+.ev .rule{font-size:12px}
+.row.start .pts{color:var(--ink)}
+.ledger .total{display:flex;align-items:baseline;gap:8px;padding:10px 0 4px;border-top:2px solid var(--ink);margin-top:-1px}
+.total .lbl{font-size:15px;font-weight:700}
+.total .tv{font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1}
+.total .tg{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:4px;background:var(--gc);color:var(--on-grade);font-weight:700;font-size:15px;align-self:center;margin-left:2px}
+.pendrow{display:flex;gap:6px;align-items:baseline;padding:7px 0;font-size:13.5px;color:var(--ink2);border-bottom:1px dashed var(--hair2)}
+.pendrow .dots{border-bottom-style:dashed}
+
+/* behavior */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:12.5px;font-weight:600;color:var(--ink2);padding:0 0 6px;border-bottom:1px solid var(--ink)}
+th:last-child,td:last-child{text-align:right}
+td{padding:7px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+td small{display:block;font-size:12px;color:var(--ink2)}
+.tag{display:inline-block;font-size:12px;font-weight:600;border:1px solid var(--hair2);border-radius:4px;padding:0 6px;background:var(--raise);white-space:nowrap}
+.tag.ad{border-color:var(--neg-line);background:var(--neg-bg);color:var(--neg)}
+.tag.an{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn)}
+.facts li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--hair);font-size:13.5px}
+.facts li>svg{margin-top:2px;color:var(--ink2)}
+.facts .t{flex:1}
+.facts .t small{display:block;font-size:12.5px;color:var(--ink2)}
+.facts .st{font-size:12.5px;font-weight:700;white-space:nowrap}
+.facts .st.bad{color:var(--neg)}
+.facts .st.good{color:var(--ok)}
+.empty{border:1px solid var(--hair);background:var(--raise);border-radius:6px;padding:12px;font-size:13.5px;display:flex;gap:10px;color:var(--ink)}
+.empty svg{color:var(--ok);margin-top:2px}
+
+/* policy */
+.src{font-size:12.5px;color:var(--ink2);display:grid;gap:2px}
+.claims li{padding:9px 0;border-bottom:1px solid var(--hair);display:grid;grid-template-columns:18px minmax(0,1fr);gap:9px;font-size:13.5px}
+.claims li>svg{margin-top:2px}
+.claims .ok{color:var(--ok)} .claims .no{color:var(--neg)} .claims .un{color:var(--ink2)}
+.claims details{margin-top:4px;font-size:13px}
+.claims summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:12.5px;list-style:none}
+.claims summary::-webkit-details-marker{display:none}
+.claims summary:hover{text-decoration:underline}
+.claims blockquote{margin:5px 0 0;padding:6px 10px;border:1px solid var(--hair);background:var(--raise);border-radius:4px;font-style:italic}
+.claims .flagtxt{font-size:12.5px;font-weight:600}
+.claims .no .flagtxt{color:var(--neg)}
+.caveat{font-size:12.5px;color:var(--ink2);border:1px solid var(--hair);border-radius:6px;padding:9px 11px;background:var(--raise)}
+
+/* options page */
+.opts{position:absolute;inset:82px 0 0 0;overflow:auto;padding:32px 0;z-index:3}
+.opts .wrap{max-width:640px;margin:0 auto;padding:0 24px}
+.opts h1{font-size:24px;font-weight:700;letter-spacing:-.01em;margin-bottom:4px}
+.opts .lead{color:var(--ink2);margin-bottom:22px;max-width:56ch}
+.opts section{border-top:2px solid var(--ink);padding:14px 0 18px}
+.opts h2{font-size:16px;font-weight:700;margin-bottom:2px}
+.opts .hint{font-size:13px;color:var(--ink2);margin-bottom:12px;max-width:58ch}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field label{font-size:13px;font-weight:600}
+.field input{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--hair2);background:var(--raise);color:var(--ink);border-radius:5px;width:100%;max-width:420px}
+.field input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.field .h{font-size:12.5px;color:var(--ink2)}
+.inl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.status{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:var(--ok)}
+.status.no{color:var(--ink2)}
+.order{display:flex;gap:10px;align-items:center;font-size:13.5px;margin-bottom:6px}
+.order b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:12px}
+
+@media (max-width:1100px){.shell{grid-template-columns:1fr}.ctl{position:static}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="ctl" aria-label="Mockup controls">
+    <h1>PermissionLens demo</h1>
+    <p>Static mockup for aligning on the product. These controls are not part of the extension.</p>
+    <fieldset><legend>Site being checked</legend>
+      <label><input type="radio" name="scenario" value="ledger" checked> Tracker-heavy news site (F)</label>
+      <label><input type="radio" name="scenario" value="atlas"> Privacy-friendly wiki (A)</label>
+      <label><input type="radio" name="scenario" value="trail"> Asks for location on load (D)</label>
+    </fieldset>
+    <fieldset><legend>Policy analysis</legend>
+      <label><input type="radio" name="policy" value="ready" checked> Done</label>
+      <label><input type="radio" name="policy" value="loading"> Still reading policy</label>
+      <label><input type="radio" name="policy" value="nokey"> No API key set</label>
+    </fieldset>
+    <fieldset><legend>Screen</legend>
+      <label><input type="radio" name="view" value="popup" checked> Toolbar popup</label>
+      <label><input type="radio" name="view" value="options"> Options page</label>
+    </fieldset>
+    <fieldset><legend>Theme</legend>
+      <label><input type="radio" name="theme" value="light" checked> Light</label>
+      <label><input type="radio" name="theme" value="dark"> Dark</label>
+    </fieldset>
+    <p class="note">Sample data. The sites and their policies are invented. Company names are real ad and analytics firms used as examples, not claims about them.</p>
+  </aside>
+  <main class="stage">
+    <div class="browser" id="browser"></div>
+  </main>
+</div>
+
+<script>
+const S = {scenario:'ledger', policy:'ready', view:'popup', theme:'light', tab:'report'};
+
+const I = {
+  lens:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/>',
+  sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+  alert:'<path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17.4v.1"/>',
+  check:'<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.7L16 9.5"/>',
+  dash:'<circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/>',
+  chev:'<path d="m9 6 6 6-6 6"/>',
+  lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  pin:'<path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 0 0-13 0c0 5.400 6.500 11 6.500 11z"/><circle cx="12" cy="10" r="2.3"/>',
+  bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15z"/><path d="M10 21h4"/>',
+  cookie:'<path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.500 8.500v.01M16 15.500v.01M12 12v.01M11 17v.01M7 14v.01"/>',
+  back:'<path d="m15 6-6 6 6 6"/>', fwd:'<path d="m9 6 6 6-6 6"/>', reload:'<path d="M19 12a7 7 0 1 1-2.100-5M19 4v4h-4"/>',
+  puzzle:'<path d="M9 4h3v2.500a1.500 1.500 0 0 0 3 0V4h3a1 1 0 0 1 1 1v4h-2.500a1.500 1.500 0 0 0 0 3H20v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3h2.500a1.500 1.500 0 0 0 0-3H4V5a1 1 0 0 1 1-1z"/>'
+};
+const ic = (n,extra='') => `<svg class="i ${extra}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+
+const GR = [['A',90],['B',80],['C',70],['D',55],['F',0]];
+const gradeOf = s => GR.find(g => s >= g[1])[0];
+const WORD = {A:'Respects your privacy',B:'Mostly respectful',C:'Mixed',D:'Poor',F:'Very poor'};
+
+const DATA = {
+  ledger:{
+    host:'thedailyledger.example', title:'The Daily Ledger', fav:'L',
+    page:{mast:'The Daily Ledger', nav:['Local','Politics','Business','Culture','Opinion'], h:'City council delays vote on transit levy', dek:'Members asked for a revised cost estimate before a final vote next month.', p:['The council met for nearly four hours on Tuesday night, hearing from residents on both sides of the proposal.','Supporters said the levy would fund two new bus lines. Opponents pointed to rising property taxes.']},
+    items:[
+      {code:'B1', label:'Advertising companies (6)', pts:-24, phase:'behavior', ev:'Google Ads, Meta Pixel, Criteo, Taboola, Amazon Ads, The Trade Desk.', rule:'Rule B1: −4 per advertising company, up to −30.'},
+      {code:'B2', label:'Analytics and tracking companies (4)', pts:-8, phase:'behavior', ev:'Google Analytics, Chartbeat, Hotjar (session replay), Comscore.', rule:'Rule B2: −2 per analytics company, up to −15.'},
+      {code:'M1', label:'Policy says no sharing, site shares', pts:-15, phase:'policy', ev:'The policy says it does not share personal information with third parties. Ten outside companies loaded on this page.', rule:'Rule M1: high severity, −15.'}
+    ],
+    verdictReady:'Its policy says it shares nothing. Ten outside companies still receive data from this page.',
+    verdictBeh:'Ten outside companies load on this page, six of them for advertising.',
+    flags:[{sev:'High', pts:-15, title:'Policy says no sharing, but 10 companies receive data',
+      says:'“We do not share your personal information with third parties.”', verified:true,
+      does:'Loaded 6 advertising and 4 analytics companies.', go:true}],
+    trackers:[['Google Ads','doubleclick.net, googlesyndication.com','ad',14],['Taboola','taboola.com','ad',6],['Criteo','criteo.com','ad',5],['Amazon Ads','amazon-adsystem.com','ad',4],['Meta Pixel','facebook.net','ad',3],['The Trade Desk','adsrvr.org','ad',2],['Chartbeat','chartbeat.com','an',9],['Google Analytics','google-analytics.com','an',7],['Hotjar','hotjar.com','rp',4],['Comscore','scorecardresearch.com','an',2]],
+    cookies:{t:'11 third-party cookies',d:'The longest lasts 11 months.',st:'No deduction',cls:'good'},
+    perms:[],
+    policy:{url:'thedailyledger.example/privacy', via:'OpenRouter, openai/gpt-4o-mini (OpenAI was rate limited)', dropped:1, claims:[
+      {k:'ok', t:'Collects your email, device ID and the articles you read.', q:'We collect your email address, device identifiers and the articles you read.'},
+      {k:'no', t:'Says it does not share your personal information with third parties.', q:'We do not share your personal information with third parties.', flag:'Contradicted by what the site does'},
+      {k:'un', t:'Does not say whether it uses advertising tracking.', flag:'Not stated, so no penalty'},
+      {k:'ok', t:'Keeps your data while your account is active.', q:'We retain information for as long as your account is active.'},
+      {k:'ok', t:'Deletion is by email request.', q:'You may ask us to delete your account by writing to privacy@thedailyledger.example.'}]}
+  },
+  atlas:{
+    host:'openatlas.example', title:'Open Atlas', fav:'O',
+    page:{mast:'Open Atlas', nav:['Browse','Random','Recent changes','About','Donate'], h:'Mangrove', dek:'Mangroves are shrubs and trees that grow in coastal saline or brackish water.', p:['They are found in tropical and subtropical regions, usually between latitudes 30° N and 30° S.','The tangled roots help stabilise shorelines and provide nursery habitat for fish.']},
+    items:[
+      {code:'P3', label:'No retention period stated', pts:-3, phase:'policy', ev:'The policy does not say how long server logs are kept.', rule:'Rule P3: −3 when retention is not stated.'}
+    ],
+    verdictReady:'Nothing outside the site loads here, and what the policy says matches what the page does.',
+    verdictBeh:'No outside companies load on this page.',
+    flags:[], agree:'It says it shares nothing with third parties, and no outside company loaded.',
+    trackers:[],
+    cookies:{t:'No third-party cookies',d:'One first-party cookie, removed when you close the browser.',st:'No deduction',cls:'good'},
+    perms:[],
+    policy:{url:'openatlas.example/privacy', via:'OpenAI, gpt-4o-mini', dropped:0, claims:[
+      {k:'ok', t:'Collects the pages you request, your IP address and browser type in server logs.', q:'Our servers log the pages requested, your IP address and your browser type.'},
+      {k:'ok', t:'Does not share server logs with third parties.', q:'We do not share server logs with any third party.'},
+      {k:'ok', t:'Does not use advertising or cross-site tracking.', q:'We do not use advertising or cross-site tracking.'},
+      {k:'un', t:'Does not say how long server logs are kept.', flag:'Not stated, −3'}]}
+  },
+  trail:{
+    host:'trailfinder.example', title:'TrailFinder', fav:'T',
+    page:{mast:'TrailFinder', nav:['Explore','Saved','Conditions','Community'], h:'Find trails near you', dek:'Search more than 40,000 routes by distance, difficulty and elevation.', p:['Popular this week: Ridgeline Loop, Cedar Falls and the Old Quarry path.','Sign in to save routes and share your hikes.']},
+    items:[
+      {code:'B1', label:'Advertising companies (2)', pts:-8, phase:'behavior', ev:'Google Ads, Meta Pixel.', rule:'Rule B1: −4 per advertising company, up to −30.'},
+      {code:'B2', label:'Analytics companies (2)', pts:-4, phase:'behavior', ev:'Google Analytics, Mixpanel.', rule:'Rule B2: −2 per analytics company, up to −15.'},
+      {code:'B3', label:'Location asked before any click', pts:-10, phase:'behavior', ev:'The page called the location API 0.4 seconds after loading, with no interaction from you.', rule:'Rule B3: −10 per permission request made before interaction.'},
+      {code:'M3', label:'Policy never mentions location', pts:-8, phase:'policy', ev:'The policy text has no statement about location data, but the page asked for it.', rule:'Rule M3: medium severity, −8.'},
+      {code:'P4', label:'No way to delete data described', pts:-5, phase:'policy', ev:'The policy lists no deletion right.', rule:'Rule P4: −5 when no deletion right is listed.'}
+    ],
+    verdictReady:'It asks for your location before you click anything, and its policy never mentions location.',
+    verdictBeh:'It asks for your location before you click anything.',
+    flags:[{sev:'Medium', med:true, pts:-8, title:'Asked for your location, but the policy never mentions it',
+      says:'Location is not mentioned anywhere in the policy text.', verified:false,
+      does:'Requested your location 0.4 seconds after the page loaded, before any click.', go:'behavior'}],
+    trackers:[['Google Ads','doubleclick.net','ad',8],['Meta Pixel','facebook.net','ad',2],['Mixpanel','mixpanel.com','an',6],['Google Analytics','google-analytics.com','an',5]],
+    cookies:{t:'6 third-party cookies',d:'The longest lasts 9 months.',st:'No deduction',cls:'good'},
+    perms:[{n:'pin', t:'Location', d:'Requested 0.4 s after the page loaded.', st:'Before any click', cls:'bad'},
+           {n:'bell', t:'Notifications', d:'Requested after you clicked “Get trail alerts”.', st:'After a click', cls:'good'}],
+    policy:{url:'trailfinder.example/privacy', via:'OpenAI, gpt-4o-mini', dropped:0, claims:[
+      {k:'ok', t:'Collects your name, email address and the trails you search for.', q:'We collect your name, email address and the trails you search for.'},
+      {k:'ok', t:'May share data with analytics and advertising partners.', q:'We may share information with analytics and advertising partners.'},
+      {k:'no', t:'Says nothing about location data.', flag:'Not mentioned, but the page asked for your location'},
+      {k:'un', t:'Does not describe how to delete your data.', flag:'Not mentioned, −5'}]}
+  }
+};
+
+/* ---- derived state ---- */
+function derive(){
+  const d = DATA[S.scenario];
+  const ready = S.policy === 'ready';
+  const applied = d.items.filter(i => ready || i.phase === 'behavior');
+  const total = 100 + applied.reduce((a,i)=>a+i.pts,0);
+  const g = gradeOf(total);
+  const behTotal = 100 + d.items.filter(i=>i.phase==='behavior').reduce((a,i)=>a+i.pts,0);
+  return {d, ready, applied, total, g, behG: gradeOf(behTotal)};
+}
+
+/* ---- renderers ---- */
+function gradeBlock(x){
+  const {d,ready,total,g} = x;
+  const chip = S.policy==='loading' ? `<span class="chip"><i class="spin"></i>Behavior only. Reading policy</span>`
+             : S.policy==='nokey' ? `<span class="chip">Behavior only. No API key</span>` : '';
+  const verdict = ready ? d.verdictReady : d.verdictBeh;
+  return `<section class="gradeblock" style="--gc:var(--g-${g})" aria-label="Privacy grade">
+    <div class="gtop">
+      <div class="tile" aria-hidden="true">${g}</div>
+      <div>
+        <div class="site">${ic('lock')}<b>${d.host}</b><span>HTTPS</span></div>
+        <div class="scoreline"><span class="score">${total}<small> / 100</small></span><span class="gword">Grade ${g}: ${WORD[g]}</span></div>
+        <p class="verdict">${verdict}</p>
+        ${chip?`<p style="margin-top:8px">${chip}</p>`:''}
+      </div>
+    </div>
+    <div class="scale" role="img" aria-label="Grade scale, current grade ${g}">${GR.map(([l])=>`<span class="${l===g?'on':''}">${l}</span>`).join('')}</div>
+  </section>`;
+}
+
+function flagsBlock(x){
+  const {d} = x;
+  if(S.policy==='loading') return `<div><h2>Policy versus behavior</h2><div class="pending" role="status"><span>Reading the privacy policy to compare it with what this page does.</span><i class="ln" style="width:92%"></i><i class="ln" style="width:70%"></i></div></div>`;
+  if(S.policy==='nokey') return `<div><h2>Policy versus behavior</h2><div class="nokey"><span>The policy has not been read. Add an OpenAI or OpenRouter key to check it against this page’s behavior.</span><button class="btn" data-act="options">Open settings</button></div></div>`;
+  if(!d.flags.length) return `<div><h2>Policy versus behavior</h2><div class="agree">${ic('check')}<p><b>Policy and behavior agree</b>${d.agree}</p></div></div>`;
+  return `<div><h2>Where the policy and the site disagree</h2><div style="display:grid;gap:10px">${d.flags.map(f=>`
+    <article class="flag ${f.med?'med':''}">
+      <header>${ic('alert')}<h3>${f.title}</h3><span class="sev">${f.sev}, ${String(f.pts).replace('-','−')}</span></header>
+      <dl>
+        <div><dt>Policy says</dt><dd><span class="q">${f.says}</span>${f.verified?` <span class="ver">${ic('check')}Found in policy</span>`:''}</dd></div>
+        <div><dt>Site does</dt><dd>${f.does} <button class="link" data-goto="behavior">${f.go==='behavior'?'See the request':'See the companies'}</button></dd></div>
+      </dl>
+    </article>`).join('')}</div></div>`;
+}
+
+function ledger(x){
+  const {d,ready,applied,total,g} = x;
+  const m = n => String(n).replace('-','−');
+  const rows = applied.map(i=>`<details><summary>${ic('chev','chev')}<span class="lbl">${i.label}</span><i class="dots"></i><span class="pts neg">${m(i.pts)}</span></summary><div class="ev"><p>${i.ev}</p><p class="rule">${i.rule}</p></div></details>`).join('');
+  const pend = ready ? '' : `<div class="pendrow"><span>Policy checks</span><i class="dots"></i><span>${S.policy==='loading'?'pending':'not run'}</span></div>`;
+  const none = applied.length===0 && ready ? '' : '';
+  return `<div><h2>How the grade adds up</h2>
+    <div class="ledger">
+      <div class="row start"><span class="lbl">Starting score</span><i class="dots"></i><span class="pts">100</span></div>
+      ${rows}${pend}${none}
+      <div class="total" style="--gc:var(--g-${g})"><span class="lbl">Total</span><i class="dots"></i><span class="tv">${total}</span><span class="tg" aria-label="Grade ${g}">${g}</span></div>
+    </div></div>`;
+}
+
+function reportTab(x){ return flagsBlock(x) + ledger(x); }
+
+function behaviorTab(x){
+  const {d} = x;
+  const T = {ad:['Advertising','ad'], an:['Analytics',' an'], rp:['Session replay',' an']};
+  const table = d.trackers.length ? `<div><h2>Outside companies on this page (${d.trackers.length})</h2><table>
+    <thead><tr><th scope="col">Company</th><th scope="col">Type</th><th scope="col">Requests</th></tr></thead><tbody>
+    ${d.trackers.map(([c,dom,t,n])=>`<tr><td>${c}<small>${dom}</small></td><td><span class="tag ${T[t][1].trim()}">${T[t][0]}</span></td><td>${n}</td></tr>`).join('')}
+    </tbody></table></div>`
+    : `<div><h2>Outside companies on this page (0)</h2><div class="empty">${ic('check')}<span>No requests went to other companies’ servers.</span></div></div>`;
+  const perms = d.perms.length ? d.perms.map(p=>`<li>${ic(p.n)}<span class="t">${p.t}<small>${p.d}</small></span><span class="st ${p.cls}">${p.cls==='bad'?ic('alert').replace('class="i "','class="i" style="vertical-align:-3px;margin-right:3px"'):''}${p.st}</span></li>`).join('')
+    : `<li>${ic('check')}<span class="t">Location, camera, microphone, notifications<small>None requested.</small></span><span class="st good">Clear</span></li>`;
+  return table + `<div><h2>Cookies</h2><ul class="facts"><li>${ic('cookie')}<span class="t">${d.cookies.t}<small>${d.cookies.d}</small></span><span class="st ${d.cookies.cls}">${d.cookies.st}</span></li></ul></div>
+    <div><h2>Permission requests</h2><ul class="facts">${perms}</ul></div>
+    <div><h2>Connection</h2><ul class="facts"><li>${ic('lock')}<span class="t">Served over HTTPS</span><span class="st good">Clear</span></li></ul></div>`;
+}
+
+function policyTab(x){
+  const {d} = x; const p = d.policy;
+  if(S.policy==='loading') return `<div class="pending" role="status"><span>Reading <b>${p.url}</b> and pulling out what it says about your data.</span><i class="ln" style="width:95%"></i><i class="ln" style="width:80%"></i><i class="ln" style="width:88%"></i><i class="ln" style="width:60%"></i></div>`;
+  if(S.policy==='nokey') return `<div class="nokey"><span>Add an OpenAI key to have PermissionLens read <b>${p.url}</b>. An OpenRouter key works as a backup.</span><button class="btn" data-act="options">Open settings</button></div>`;
+  const icon = {ok:['check','ok'], no:['alert','no'], un:['dash','un']};
+  return `<div class="src"><span>Read from <button class="link" tabindex="0">${p.url}</button></span><span>Summarized by ${p.via}</span></div>
+  <div><h2>What the policy says</h2><ul class="claims">${p.claims.map(c=>`<li class="${icon[c.k][1]}">${ic(icon[c.k][0])}<div><span style="color:var(--ink)">${c.t}</span>${c.flag?` <span class="flagtxt">${c.flag}.</span>`:''}${c.q?`<details><summary>Show the quote</summary><blockquote>“${c.q}”</blockquote></details>`:''}</div></li>`).join('')}</ul></div>
+  ${p.dropped?`<p class="caveat">${p.dropped} claim couldn’t be matched to the policy text and was left out.</p>`:''}
+  <p class="caveat">AI can misread a policy. Each statement above comes with the quote it was taken from, so you can check it.</p>`;
+}
+
+function popup(x){
+  const {d,g} = x;
+  const counts = {behavior:d.trackers.length + d.perms.length};
+  const tabs = [['report','Report',null],['behavior','Behavior',counts.behavior||null],['policy','Policy',null]];
+  const body = S.tab==='report'?reportTab(x):S.tab==='behavior'?behaviorTab(x):policyTab(x);
+  return `<div class="pl popup" data-theme="${S.theme}" style="--gc:var(--g-${g})" role="dialog" aria-label="PermissionLens report for ${d.host}">
+    <header class="band">${ic('lens')}<h1>PermissionLens</h1><span class="sp"></span><button class="iconbtn" data-act="options" aria-label="Settings">${ic('sliders')}</button></header>
+    ${gradeBlock(x)}
+    <div class="tabs" role="tablist">${tabs.map(([k,l,n])=>`<button role="tab" id="t-${k}" aria-selected="${S.tab===k}" data-tab="${k}">${l}${n?`<span class="n">${n}</span>`:''}</button>`).join('')}</div>
+    <div class="panel" role="tabpanel" aria-labelledby="t-${S.tab}" tabindex="0">${body}</div>
+    <footer class="pfoot"><span>The grade is a rule-based estimate, not legal advice.</span></footer>
+  </div>`;
+}
+
+function options(){
+  return `<div class="pl opts" data-theme="${S.theme}"><div class="wrap">
+    <h1>PermissionLens settings</h1>
+    <p class="lead">PermissionLens uses an AI model only to read a site’s privacy policy. It uses your own key, and your browsing history is never sent.</p>
+    <section><h2>OpenAI</h2><p class="hint">Used first. The text of one privacy policy is sent when you open the popup on a site.</p>
+      <div class="field"><label for="k1">API key</label><input id="k1" type="password" value="sk-••••••••••••••••" autocomplete="off"><span class="h">Stored on this device only.</span></div>
+      <div class="field"><label for="m1">Model</label><input id="m1" value="gpt-4o-mini"></div>
+      <div class="inl"><button class="btn sec">Test key</button><span class="status">${ic('check')}Key works</span></div></section>
+    <section><h2>OpenRouter (backup)</h2><p class="hint">Used if OpenAI is rate limited, unavailable, or has no key.</p>
+      <div class="field"><label for="k2">API key</label><input id="k2" type="password" value="sk-or-••••••••••••" autocomplete="off"></div>
+      <div class="field"><label for="m2">Model</label><input id="m2" value="openai/gpt-4o-mini"></div>
+      <div class="inl"><button class="btn sec">Test key</button><span class="status">${ic('check')}Key works</span></div></section>
+    <section><h2>Saved results</h2><p class="hint">Policy summaries are saved for 7 days so repeat visits are instant.</p>
+      <div class="inl"><button class="btn sec">Clear saved results</button><span class="status no">3 sites saved</span></div></section>
+  </div></div>`;
+}
+
+function backdrop(d){
+  const p = d.page;
+  return `<div class="backdrop" aria-hidden="true">
+    <div class="mast"><b>${p.mast}</b><span>Thursday edition</span></div>
+    <div class="bnav">${p.nav.map(n=>`<span>${n}</span>`).join('')}</div>
+    <div class="cols"><div><h2>${p.h}</h2><p class="dek">${p.dek}</p>${p.p.map(t=>`<p>${t}</p>`).join('')}</div><div class="adslot">Advertisement</div></div>
+  </div>`;
+}
+
+function render(){
+  const x = derive(); const {d,g,behG} = x;
+  const badgeG = S.view==='popup' ? g : g;
+  const url = S.view==='options' ? 'chrome-extension://permissionlens/options.html' : d.host;
+  const title = S.view==='options' ? 'PermissionLens settings' : d.title;
+  const fav = S.view==='options' ? 'P' : d.fav;
+  document.getElementById('browser').innerHTML = `
+    <div class="tabstrip"><div class="tab"><span class="fav">${fav}</span>${title}</div></div>
+    <div class="urlbar">
+      <span class="nav">${ic('back')}${ic('fwd')}${ic('reload')}</span>
+      <div class="omni">${S.view==='options'?'':ic('lock')}<span>${url}</span></div>
+      <div class="ext pl" data-theme="light" style="--gc:var(--g-${badgeG})">
+        <button class="extbtn" aria-label="Extensions" tabindex="-1">${ic('puzzle')}</button>
+        <button class="extbtn" data-act="popup" aria-label="PermissionLens, grade ${badgeG}">${ic('lens')}<span class="badge ${S.policy!=='ready'?'beh':''}" title="${S.policy!=='ready'?'Behavior-only grade':'Full grade'}">${badgeG}</span></button>
+      </div>
+    </div>
+    ${S.view==='options' ? options() : backdrop(d) + popup(x)}`;
+}
+
+/* ---- events ---- */
+document.querySelector('.ctl').addEventListener('change', e => {
+  const t = e.target; if(t.name && t.name in S){ S[t.name] = t.value; if(t.name==='scenario'||t.name==='policy') S.tab = 'report'; render(); }
+});
+document.getElementById('browser').addEventListener('click', e => {
+  const tab = e.target.closest('[data-tab]'); if(tab){ S.tab = tab.dataset.tab; render(); document.getElementById('t-'+S.tab)?.focus(); return; }
+  const go = e.target.closest('[data-goto]'); if(go){ S.tab = go.dataset.goto; render(); return; }
+  const act = e.target.closest('[data-act]'); if(act){
+    if(act.dataset.act==='options'){ S.view='options'; } else if(act.dataset.act==='popup'){ S.view='popup'; }
+    document.querySelector(`input[name=view][value=${S.view}]`).checked = true; render();
+  }
+});
+document.getElementById('browser').addEventListener('keydown', e => {
+  const t = e.target.closest('[role=tab]'); if(!t) return;
+  const order = ['report','behavior','policy']; let i = order.indexOf(S.tab);
+  if(e.key==='ArrowRight') i = (i+1)%3; else if(e.key==='ArrowLeft') i = (i+2)%3; else return;
+  S.tab = order[i]; render(); document.getElementById('t-'+S.tab).focus(); e.preventDefault();
+});
+// allow #scenario=trail&policy=loading&theme=dark&tab=behavior&view=options for screenshots and deep links
+new URLSearchParams(location.hash.slice(1)).forEach((v,k)=>{ if(k in S){ S[k]=v; const r=document.querySelector(`input[name=${k}][value=${v}]`); if(r) r.checked=true; } });
+render();
+</script>
+</body>
+</html>

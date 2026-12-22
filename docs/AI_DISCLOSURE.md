@@ -31,6 +31,7 @@ The LLM extracts and quotes claims. It does **not** assign the grade. Grading an
 | `zod` | Schema validation | MIT |
 | `tldts` | Domain parsing | MIT |
 | Vitest | Tests | MIT |
+| Archivo (font, self-hosted in `design/fonts/`) | Typeface for the design mockup and the planned UI | SIL Open Font License 1.1 (Google Fonts) |
 
 Library licenses should be re-checked against `package.json` once dependencies are installed.
 
