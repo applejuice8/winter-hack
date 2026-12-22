@@ -8,6 +8,8 @@ Doppler (holds the key) -> Vercel function (uses the key) -> extension (never se
 
 The key cannot go in the extension or this repository. Anyone who installs an extension can read everything inside it.
 
+The server is deployed at `https://permissionlens-ai.vercel.app/api/ai`, and the extension already points to it.
+
 ## Set up once
 
 1. **Make a key with a spending limit.** On [OpenRouter](https://openrouter.ai/keys), create a key only for this and give it a small credit limit. The server's address is public, so this limit is what caps the cost.

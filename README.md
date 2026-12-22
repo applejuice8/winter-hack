@@ -48,7 +48,7 @@ Then open `chrome://extensions`, turn on **Developer mode**, click **Load unpack
 
 **Try it without an API key.** Run `pnpm sample` and open <http://localhost:4173>, an invented site whose policy does not match what it does. Wikipedia, DuckDuckGo and The Star (Malaysia) also ship with a saved policy reading. For any other site, add an OpenAI or OpenRouter key in the extension's settings. Everything except the policy reading works without one.
 
-**Tests:** `pnpm test` runs the unit tests. `pnpm build && pnpm test:e2e` checks the built extension in your installed Chrome with a throwaway profile.
+**Tests:** `pnpm test` runs the unit tests. `pnpm test:e2e` checks the extension in your installed Chrome with a throwaway profile. `pnpm build:server && pnpm test:hosted` does the same for the shared-key server.
 
 ## Permissions
 
