@@ -119,7 +119,7 @@ A 401 from OpenAI is shown to the user as "OpenAI key rejected" and also trigger
 | `activeTab`, `tabs` | Identify the active tab and its URL |
 | `host_permissions: <all_urls>` | Observe requests on any site and fetch policy pages cross-origin |
 
-This is a broad permission set. The README explains why each is needed and that nothing leaves the device except policy text and the links on that page.
+This is a broad permission set. The README explains why each is needed and that nothing leaves the device except policy text, the links on that page, and Ask tab questions with recent chat and chosen passages of the report and policy.
 
 ## Repository layout
 

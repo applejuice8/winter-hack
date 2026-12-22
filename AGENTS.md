@@ -34,7 +34,7 @@ These came out of planning. Change them if you find a better approach, and note 
 - **Verify quotes.** A policy claim counts only if its quote appears in the fetched policy text. Otherwise treat it as `unclear` and count it as unverified.
 - **Silence is not a claim.** A policy value of `unclear` never triggers a mismatch.
 - **Show evidence.** Every deduction and flag should point to its evidence (policy quote, request, or API call).
-- **Privacy first.** Never send browsing history, URLs of visited pages, cookies or user identifiers anywhere. Only the policy text and the links on that page go to the LLM. No telemetry.
+- **Privacy first.** Never send browsing history, URLs of visited pages, cookies or user identifiers anywhere. Only the policy text, the links on that page, and what the Ask tab needs (the question, recent chat, and chosen passages of the report and policy) go to the LLM. No telemetry.
 - **Per-tab state lives in `chrome.storage.session`.** MV3 service workers are killed when idle, so in-memory state is not safe.
 - **Observe, do not block.** Use non-blocking `webRequest`. Blocking trackers is out of scope.
 - **Fetch and parse policy HTML in the popup**, since service workers have no `DOMParser`.
