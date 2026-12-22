@@ -26,7 +26,7 @@ try {
 
   await step("trackers, permission and HTTP are reported without a key", async () => {
     popup = await openPopup(tabId);
-    await until(popup, "No API key");
+    await until(popup, "Policy not read");
     const t = await text(popup);
     // 100 - 2 ads x4 - 1 analytics x2 - location 10 - HTTP 30
     assert.match(t, /50\s*\/ 100/);
@@ -91,7 +91,7 @@ try {
     await until(popup, "Policy says no sharing");
     await until(popup, "20 / 100"); // 50 minus the mismatch cap of 30, with cached trackers counted
     const t = await text(popup);
-    for (const s of ["Policy says no advertising tracking", "Asked for your location", "Found in policy"]) assert.ok(t.includes(s), s);
+    for (const s of ["Policy says no advertising tracking", "Asked for your location", "Exact quote from the policy"]) assert.ok(t.includes(s), s);
     await click(popup, "Policy");
     const p = await text(popup);
     for (const s of ["Privacy facts", "OpenRouter, m2 (OpenAI: rate limited", "1 claim could not be matched", "Leave the newsletter", "Contradicted by"]) assert.ok(p.includes(s), s);
@@ -108,6 +108,8 @@ try {
     await click(popup, "Google");
     await until(popup, "permissionlens-a.com, permissionlens-b.com");
     await click(popup, "Clear my overview");
+    await until(popup, "This cannot be undone");
+    await click(popup, "Clear");
     await until(popup, "Browse a few sites");
   });
 
@@ -135,6 +137,8 @@ try {
     await click(options, "Save");
     await options.waitForSelector('#openai-key[placeholder="Saved, ends in 2222"]');
     await click(options, "Remove key");
+    await until(options, "Remove this key?");
+    await click(options, "Remove");
     await until(options, "No key");
   });
   console.log("All end-to-end checks passed.");

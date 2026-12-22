@@ -3,7 +3,8 @@ import type { Flag, Observed, PolicyAnalysis } from "../shared/types";
 const list = (names: string[], max = 6) =>
   names.length <= max ? names.join(", ") : `${names.slice(0, max).join(", ")} and ${names.length - max} more`;
 const companies = (n: number) => `${n} ${n === 1 ? "company" : "companies"}`;
-export const seconds = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
+/** "0.0 s after" reads like an error, so say it in words. */
+export const when = (ms: number) => ms < 100 ? "as soon as the page started loading" : `${(ms / 1000).toFixed(1)} s after the page started loading`;
 
 /** Policy versus behavior. `analysis` must already have its quotes verified. */
 export function findMismatches(observed: Observed, analysis: PolicyAnalysis | null): Flag[] {
@@ -36,7 +37,7 @@ export function findMismatches(observed: Observed, analysis: PolicyAnalysis | nu
         code: "M3", severity: "Medium", points: -8, quoted: Boolean(denied),
         policySays: denied || "No clear statement about location was found in the policy.",
         title: denied ? "Policy says no location, but the page asked for it" : "Asked for your location, but the policy does not clearly cover it",
-        siteDoes: `Requested your location ${seconds(location.atMs)} after the page started loading.`,
+        siteDoes: `Requested your location ${when(location.atMs)}.`,
       });
     }
   }
@@ -47,7 +48,7 @@ export function findMismatches(observed: Observed, analysis: PolicyAnalysis | nu
       code: "M4", severity: "Medium", points: 0, quoted: false,
       policySays: "Not a policy question. Sites should ask only when you use a feature that needs it.",
       title: `Asked for ${p.kind} before you did anything`,
-      siteDoes: `Requested ${p.kind} ${seconds(p.atMs)} after the page started loading, before any click or key press.`,
+      siteDoes: `Requested ${p.kind} ${when(p.atMs)}, before any click or key press.`,
     });
   }
   return flags;
