@@ -75,8 +75,8 @@ async function analyze(m: Extract<Message, { type: "policy/analyze" }>): Promise
   const bundled = readBundled(m.site);
   if (bundled) {
     const { analysis, dropped } = verifyAnalysis(bundled.analysis, m.text, m.links);
-    // If the policy has changed since, prefer a fresh reading when one is possible.
-    if (dropped === 0 || !hasKey) {
+    // If the policy has changed since, prefer a fresh reading. Without a key, tolerate small changes only.
+    if (dropped === 0 || (!hasKey && dropped <= 2)) {
       return done({ url: m.url, via: bundled.via, analyzedAt: bundled.analyzedAt, dropped, analysis });
     }
   }
