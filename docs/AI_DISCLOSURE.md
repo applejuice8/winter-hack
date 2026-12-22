@@ -7,6 +7,7 @@ The hackathon rules ask for transparency about AI tools, third-party APIs and pr
 | Tool | Used for |
 |---|---|
 | Kiro (AI coding assistant) | Planning and the documents in `docs/`. Code scaffolding and implementation as the project progresses. **[confirm: update this row to match what was actually generated versus written by hand]** |
+| Claude Code (AI coding assistant) | Helped draft `docs/DESIGN_AND_TASKS.md`. Generated most of the extension code, the tests, the sample site and the bundled policy readings from the team's documents and mockup. **[confirm]** |
 
 The author chose the product concept, scope, stack and provider setup, and is responsible for reviewing and testing the result. **[confirm]**
 
@@ -14,26 +15,28 @@ The author chose the product concept, scope, stack and provider setup, and is re
 
 | Service | Purpose | Data sent |
 |---|---|---|
-| OpenAI API (default model `gpt-4o-mini`) | Extracts structured claims from a privacy policy | Text of one privacy policy page, only when the user opens the popup on that site |
-| OpenRouter API (fallback, default model `openai/gpt-4o-mini`) | Same, used if OpenAI is rate limited, down or unconfigured | Same |
+| OpenAI API (default model `gpt-6-luna`) | Extracts structured claims from a privacy policy | Text of one privacy policy page and the links on it, only when the user opens the popup on that site |
+| OpenRouter API (fallback, default model `openai/gpt-6-luna`) | Same, used if OpenAI is rate limited, down or unconfigured | Same |
 
 Not sent to any service: browsing history, page content other than the policy, cookies, or any user identifier. The user supplies their own API keys, which are stored in `chrome.storage.local` on their device.
 
 The LLM extracts and quotes claims. It does **not** assign the grade. Grading and mismatch detection are deterministic code in `src/background/scoring.ts` and `src/background/mismatch.ts`.
 
+Policy readings for Wikipedia, DuckDuckGo, The Star (Malaysia) and the sample site ship in `src/data/demo-cache.json`. Claude Code prepared them in advance, not the runtime service, and the popup labels them. Their quotes are checked against the live policy each time.
+
 ## Third-party data and libraries
 
 | Resource | Use | License |
 |---|---|---|
-| DuckDuckGo Tracker Radar | Maps tracker domains to companies and categories | CC BY-NC-SA 4.0 per the project repository. Used here for a non-commercial hackathon with attribution. **[confirm license on the repo before submission]** |
+| DuckDuckGo Tracker Radar and extension blocklist | Maps tracker domains to companies and categories | CC BY-NC-SA 4.0, checked in the repository's `LICENSE` on 22 December 2026. Used for a non-commercial hackathon with attribution. The derived `trackers.json` keeps this license. |
 | React | Popup and options UI | MIT |
-| Vite, `@crxjs/vite-plugin` | Build tooling | MIT |
+| Vite, `@vitejs/plugin-react` | Build tooling | MIT |
 | `zod` | Schema validation | MIT |
 | `tldts` | Domain parsing | MIT |
-| Vitest | Tests | MIT |
+| Vitest, `happy-dom` | Tests | MIT |
+| `puppeteer-core` | End-to-end test | Apache 2.0 |
+| TypeScript | Language | Apache 2.0 |
 | Archivo (font, self-hosted in `design/fonts/`) | Typeface for the design mockup and the planned UI | SIL Open Font License 1.1 (Google Fonts) |
-
-Library licenses should be re-checked against `package.json` once dependencies are installed.
 
 ## What was independently developed
 
