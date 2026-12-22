@@ -12,7 +12,7 @@ const CANDIDATES = [
   "/usr/bin/google-chrome",
 ];
 
-export async function launch({ args = [], extension = true, ...options } = {}) {
+export async function launch({ args = [], extension = true, dir = "dist", ...options } = {}) {
   const executablePath = CANDIDATES.find((p) => p && existsSync(p));
   if (!executablePath) throw new Error("Chrome not found. Set CHROME_PATH.");
   const userDataDir = await mkdtemp(join(tmpdir(), "permissionlens-"));
@@ -25,7 +25,7 @@ export async function launch({ args = [], extension = true, ...options } = {}) {
     await rm(userDataDir, { recursive: true, force: true, maxRetries: 5 });
   };
   if (!extension) return { browser, close };
-  const { id } = await browser.installExtension(resolve("dist"));
+  const { id } = await browser.installExtension(resolve(dir));
   const target = await browser.waitForTarget((t) => t.type() === "service_worker" && t.url().includes(id), { timeout: 15_000 });
   const worker = await target.worker();
   // Content scripts and request listeners take a moment to register after installing.
