@@ -25,6 +25,40 @@ Open a website and PermissionLens gives it an A to F privacy grade. Click the ic
 
 Every point taken off the grade is listed with its evidence, so you can see why.
 
+<p>
+  <img src="docs/screenshots/mismatch.png" width="260" alt="Grade F: the sample site's policy says it shares nothing, but three tracking companies loaded">
+  <img src="docs/screenshots/news-policy.png" width="260" alt="Privacy facts label listing what a news site collects">
+  <img src="docs/screenshots/overview.png" width="260" alt="Overview of tracking companies across visited sites">
+</p>
+
+An **overview** also counts how many of the sites you visit contacted tracking companies, and which companies see you most. That list stays on your device.
+
+## Install
+
+You need Node.js 22 or later and Chrome 120 or later.
+
+```bash
+git clone https://github.com/applejuice8/winter-hack.git
+cd winter-hack
+npm install
+npm run build
+```
+
+Then open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the `dist` folder. Reload any tabs that were already open.
+
+**Try it without an API key.** Run `npm run sample` and open <http://localhost:4173>, an invented site whose policy does not match what it does. Wikipedia, DuckDuckGo and The Star (Malaysia) also ship with a saved policy reading. For any other site, add an OpenAI or OpenRouter key in the extension's settings. Everything except the policy reading works without one.
+
+**Tests:** `npm test` runs the unit tests. `npm run build && npm run test:e2e` checks the built extension in your installed Chrome with a throwaway profile.
+
+## Permissions
+
+| Permission | Why |
+|---|---|
+| `webRequest` and access to all sites | See which companies each page contacts, and read its privacy policy. Nothing is blocked or changed |
+| `cookies` | Count outside cookies and how long they last. Values are never stored |
+| `tabs`, `activeTab` | Know which site the report is about |
+| `storage` | Keep settings, saved policy readings and the overview on this device |
+
 ## Who it's for
 
 - Everyday internet users who want a quick answer to "should I give this site my data?"
@@ -36,7 +70,7 @@ Every point taken off the grade is listed with its evidence, so you can see why.
 - **It checks promises against behavior.** Comparing the policy with what the site does is the core idea, and the part existing tools don't do.
 - **The AI doesn't decide the grade.** AI only reads the policy and extracts claims. The grade and the mismatch flags come from fixed, visible rules.
 - **Claims are verified.** If the AI quotes something that isn't in the policy, that claim is discarded.
-- **Private by design.** Behavior analysis happens in your browser. Only the text of one privacy policy is sent to an AI provider, using your own API key. Your browsing history is never sent anywhere.
+- **Private by design.** Behavior analysis happens in your browser. Only the text of one privacy policy, and the links on that page, are sent to an AI provider, using your own API key. Your browsing history is never sent anywhere.
 
 ## Limitations
 
@@ -44,12 +78,24 @@ AI summaries can be wrong, so the quotes are shown for checking. Policies that l
 
 ## Status
 
-In development as a one-day hackathon build. Planning documents are in [`docs/`](docs/): product requirements, architecture, scoring rules, build plan, AI disclosure, demo script and submission notes.
+A working one-day hackathon build, tested in Chrome 159.
+
+| Feature | Status |
+|---|---|
+| Tracking companies, cookies and permission requests on each page | Works |
+| A to F grade with every deduction explained, and a toolbar badge | Works |
+| Finding and reading the privacy policy | Works, except on policies that need JavaScript to load |
+| Policy summary, verified quotes and opt-out steps | Works for the bundled sites without a key. Live AI calls are tested with simulated replies only |
+| Policy versus behavior mismatches | Works |
+| OpenAI to OpenRouter fallback | Works in tests with simulated replies |
+| Overview of tracking across the sites you visit | Works |
+
+Planning documents are in [`docs/`](docs/): product requirements, architecture, scoring rules, build plan, AI disclosure, demo script and submission notes.
 
 ## Credits
 
-Tracker data from [DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar). AI via OpenAI, with OpenRouter as a fallback. Full disclosure in [`docs/AI_DISCLOSURE.md`](docs/AI_DISCLOSURE.md).
+Tracker data from [DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar) (CC BY-NC-SA 4.0, non-commercial). AI via OpenAI, with OpenRouter as a fallback. Full disclosure in [`docs/AI_DISCLOSURE.md`](docs/AI_DISCLOSURE.md).
 
 ## License
 
-MIT. See [`LICENSE`](LICENSE).
+MIT for the code. See [`LICENSE`](LICENSE). `src/data/trackers.json` is derived from DuckDuckGo data and stays under CC BY-NC-SA 4.0.
