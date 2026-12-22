@@ -117,9 +117,10 @@ src/
   background/   index.ts  tabState.ts  trackers.ts  siteLedger.ts  cookieScan.ts
                 llm.ts  verify.ts  policyCache.ts  scoring.ts  mismatch.ts
   content/      isolated.ts  main-world.ts  findPolicyLink.ts
-  popup/        App.tsx  useReport.ts  components/  policy/readPolicy.ts
+  popup/        App.tsx  useReport.ts  text.ts  pieces.ts  components/  policy/readPolicy.ts
   options/      App.tsx
-  shared/       types.ts  schema.ts  messages.ts  domain.ts  settings.ts  ui.css
+  shared/       types.ts  schema.ts  messages.ts  domain.ts  settings.ts
+                Confirm.tsx  Icon.tsx  ui.css
   data/         trackers.json  cookieNames.ts  demo-cache.json
 scripts/        build.mjs  build-tracker-db.mjs  sample-site.mjs  e2e.mjs  icons.mjs
 tests/          unit tests, and site/ (the invented sample site)

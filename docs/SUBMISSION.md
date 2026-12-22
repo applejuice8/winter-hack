@@ -57,7 +57,7 @@ Consumer privacy literacy, journalism and research on tracking practices, and a 
 
 ## 10. Current status and future improvements
 
-**Status:** a working Chrome extension with features F1 to F13. 40 unit tests and 10 end-to-end checks in real Chrome pass. Live AI calls have been tested with simulated replies only. **[update after testing with a real key]**
+**Status:** a working Chrome extension with features F1 to F13. 45 unit tests and 10 end-to-end checks in real Chrome pass. Live AI calls have been tested with simulated replies only. **[update after testing with a real key]**
 
 **Future:** fingerprinting and security-header checks, Firefox support, a shareable report format, multi-language policies, a larger audited tracker dataset, an on-device model option so no text leaves the machine.
 

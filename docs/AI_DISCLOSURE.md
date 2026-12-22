@@ -7,7 +7,7 @@ The hackathon rules ask for transparency about AI tools, third-party APIs and pr
 | Tool | Used for |
 |---|---|
 | Kiro (AI coding assistant) | Planning and the documents in `docs/`. Code scaffolding and implementation as the project progresses. **[confirm: update this row to match what was actually generated versus written by hand]** |
-| Claude Code (AI coding assistant) | Helped draft `docs/DESIGN_AND_TASKS.md`. Generated most of the extension code, the tests, the sample site and the bundled policy readings from the team's documents and mockup. **[confirm]** |
+| Claude Code (AI coding assistant) | Helped draft `docs/DESIGN_AND_TASKS.md`. Generated most of the extension code, the tests, the sample site and the bundled policy readings from the team's documents and mockup. Later redesigned the popup, overview and settings page, and tested that design with five AI reviewer agents. No people took part in that review. **[confirm]** |
 
 The author chose the product concept, scope, stack and provider setup, and is responsible for reviewing and testing the result. **[confirm]**
 
@@ -37,7 +37,8 @@ Policy readings for Wikipedia, DuckDuckGo, The Star (Malaysia) and the sample si
 | Vitest, `happy-dom` | Tests | MIT |
 | `puppeteer-core` | End-to-end test | Apache 2.0 |
 | TypeScript | Language | Apache 2.0 |
-| Archivo (font, self-hosted in `design/fonts/`) | Typeface for the design mockup and the planned UI | SIL Open Font License 1.1 (Google Fonts) |
+| Magic UI, Tremor, Animate UI | Ideas for the redesign: the number that counts up, the progress ring, shimmering text, ranked bars and motion timing. Written from scratch in CSS and React. No code copied and no package added. | Not applicable |
+| Archivo (font, self-hosted in `design/fonts/`) | Typeface for the design mockup and the extension | SIL Open Font License 1.1 (Google Fonts) |
 
 ## What was independently developed
 
