@@ -1,17 +1,10 @@
 // Loads dist/ into real Chrome and checks it against invented local sites.
 // The AI call is replaced with a canned answer, so no key or network is needed.
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-import { createServer } from "node:http";
 import { launch } from "./chrome.mjs";
+import { serveSample } from "./sample-site.mjs";
 
-const server = createServer(async (req, res) => {
-  const path = new URL(req.url, "http://x").pathname;
-  const body = await readFile(new URL(`../tests/site${path === "/" ? "/index.html" : path}`, import.meta.url)).catch(() => null);
-  res.writeHead(body ? 200 : 404, { "content-type": "text/html; charset=utf-8" }).end(body ?? "Not found");
-});
-await new Promise((r) => server.listen(0, "127.0.0.1", r));
-const { port } = server.address();
+const { server, port } = await serveSample(0);
 const at = (host, path = "/") => `http://${host}:${port}${path}`;
 
 const app = await launch({ args: [`--host-resolver-rules=MAP *.permissionlens-a.com 127.0.0.1, MAP *.permissionlens-b.com 127.0.0.1, MAP *.permissionlens-c.com 127.0.0.1`] });
@@ -97,6 +90,15 @@ try {
     await until(popup, "permissionlens-a.com, permissionlens-b.com");
     await click(popup, "Clear my overview");
     await until(popup, "Browse a few sites");
+  });
+
+  await step("the sample site shows a mismatch without a key", async () => {
+    await worker.evaluate(() => chrome.storage.local.remove("settings"));
+    await site.goto(at("localhost"), { waitUntil: "load" });
+    const sample = await openPopup(tabId);
+    await until(sample, "Policy says no sharing");
+    assert.match(await text(sample), /50\s*\/ 100/);
+    await worker.evaluate(() => chrome.storage.local.set({ settings: { openai: { apiKey: "sk-test-fake", model: "m1" }, openrouter: { apiKey: "", model: "m2" } } }));
   });
 
   await step("content scripts cannot read stored keys", async () => {
